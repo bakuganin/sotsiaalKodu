@@ -686,6 +686,7 @@ export default function App() {
             <div className="meadow-disclosure">
               <span>{t.footer.imageNote}</span>
               <span>{t.footer.prototype}</span>
+              <span>Code&amp;Design by Tarkva.ee</span>
             </div>
           </div>
         </div>
