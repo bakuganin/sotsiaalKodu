@@ -12,13 +12,34 @@ export const defaultLocale: Locale = "et";
 const isLocale = (value: unknown): value is Locale =>
   languages.some(({ code }) => code === value);
 
+// Crawlers render with an English browser; give them the primary language.
+const isCrawler = () =>
+  /bot|crawl|spider|slurp|bingpreview|facebookexternalhit/i.test(
+    navigator.userAgent,
+  );
+
+/** The first system language the site supports, otherwise Estonian. */
+function systemLocale(): Locale {
+  if (isCrawler()) return defaultLocale;
+  const preferred = navigator.languages?.length
+    ? navigator.languages
+    : [navigator.language];
+  for (const tag of preferred) {
+    const code = tag?.toLowerCase().split("-")[0];
+    if (isLocale(code)) return code;
+  }
+  return defaultLocale;
+}
+
+// A language the visitor chose wins over the system language.
 function readLocale(): Locale {
   try {
     const saved = localStorage.getItem(LANGUAGE_KEY);
-    return isLocale(saved) ? saved : defaultLocale;
+    if (isLocale(saved)) return saved;
   } catch {
-    return defaultLocale;
+    /* Storage is blocked: follow the system language. */
   }
+  return systemLocale();
 }
 
 let currentLocale = readLocale();
@@ -72,7 +93,7 @@ window.addEventListener("storage", (event) => {
   if (event.key !== LANGUAGE_KEY && event.key !== null) return;
   clearTimeout(transitionTimer);
   delete document.documentElement.dataset.languageTransition;
-  commitLocale(isLocale(event.newValue) ? event.newValue : defaultLocale);
+  commitLocale(isLocale(event.newValue) ? event.newValue : systemLocale());
 });
 
 const dictionary: Record<string, readonly string[]> = messages;

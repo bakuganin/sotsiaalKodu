@@ -19,7 +19,7 @@ import ContentDialog, {
 import DevelopmentNotice, {
   shouldShowDevelopmentNotice,
 } from "./development/DevelopmentNotice";
-import TeamSection from "./team/TeamSection";
+import MeetingsSection from "./meetings/MeetingsSection";
 import ProcessSection from "./process/ProcessSection";
 import SupportInvitation from "./contact/SupportInvitation";
 import PrinciplesScene from "./principles/PrinciplesScene";
@@ -470,7 +470,7 @@ export default function App() {
                 </article>
               </section>
 
-              <TeamSection />
+              <MeetingsSection onBook={() => openBooking()} />
 
               <section
                 className="support-situations container"
@@ -600,6 +600,11 @@ export default function App() {
           <div className="meadow-content">
             <div className="meadow-invitation" data-motion="copy">
               <h2>{tr("Вместе легче сделать шаг")}</h2>
+              <p className="meadow-lead">
+                {tr(
+                  "Позвоните, напишите или запишитесь на приём. Вместе подберём подходящую поддержку.",
+                )}
+              </p>
               <button
                 className="meadow-action"
                 onClick={() => openBooking()}
@@ -669,7 +674,15 @@ export default function App() {
             <div className="meadow-disclosure">
               <span>{t.footer.imageNote}</span>
               <span>{t.footer.prototype}</span>
-              <span>Code&amp;Design by Tarkva.ee</span>
+              {/* Developer credit: a followed link on purpose (backlink for Tarkva). */}
+              <a
+                className="meadow-credit"
+                href="https://tarkva.ee/"
+                target="_blank"
+                rel="noopener"
+              >
+                Code&amp;Design by Tarkva.ee
+              </a>
             </div>
           </div>
         </div>

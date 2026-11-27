@@ -220,6 +220,17 @@
 .meadow-invitation h2 span {
   color: #e0edb7;
 }
+.meadow-invitation h2:has(+ .meadow-lead) {
+  margin-bottom: 16px;
+}
+.meadow-lead {
+  max-width: 560px;
+  margin: 0 auto 28px;
+  color: #e8eedf;
+  font-size: 1.1rem;
+  line-height: 1.6;
+  text-wrap: balance;
+}
 .meadow-action {
   display: inline-flex;
   align-items: center;
@@ -296,6 +307,16 @@
   color: #e0e5dc;
   font-size: 0.7rem;
   line-height: 1.5;
+}
+.meadow-credit {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: #e0e5dc66;
+  text-underline-offset: 3px;
+}
+.meadow-credit:is(:hover, :focus-visible) {
+  color: #fff;
+  text-decoration-color: currentColor;
 }
 @media (max-width: 760px) {
   .site-footer.meadow-footer {

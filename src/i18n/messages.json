@@ -1107,9 +1107,9 @@
     "Registrikood",
     "Registry code"
   ],
-  "Ботанические изображения и фото в разделе о нас созданы с помощью ИИ.": [
-    "Botaanilised pildid ja jaotise „Meist” fotod on loodud tehisintellektiga.",
-    "Botanical images and photos in the About section were created using AI."
+  "Ботанические изображения и фотографии на сайте созданы с помощью ИИ.": [
+    "Botaanilised pildid ja fotod on veebilehel loodud tehisintellektiga.",
+    "Botanical images and photos on this website were created using AI."
   ],
   "Предварительная версия сайта": [
     "Veebilehe eelversioon",
@@ -1486,6 +1486,10 @@
   "Вместе легче сделать шаг": [
     "Koos on lihtsam samm astuda",
     "It is easier to take a step together"
+  ],
+  "Позвоните, напишите или запишитесь на приём. Вместе подберём подходящую поддержку.": [
+    "Helistage, kirjutage või broneerige aeg. Leiame koos sobiva toe.",
+    "Call, write or book an appointment. Together we will find the right support."
   ],
   "Давайте поговорим": [
     "Räägime",
@@ -2182,6 +2186,10 @@
   "КОМАНДА И ВСТРЕЧИ": [
     "MEESKOND JA KOHTUMISED",
     "TEAM AND MEETINGS"
+  ],
+  "Темы встреч": [
+    "Kohtumiste teemad",
+    "Meeting topics"
   ],
   "Быть рядом": [
     "Olla olemas",

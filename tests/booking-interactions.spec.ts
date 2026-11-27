@@ -30,10 +30,10 @@ test("contact actions open the same form in place on desktop and mobile", async 
         "/team/",
         [
           ".team-natalia .team-contact-link",
-          ".detail-contact-actions .detail-text-link",
+          ".detail-contact-actions .button-outline",
         ],
       ],
-      ["/services/", [".detail-contact-actions .detail-text-link"]],
+      ["/services/", [".detail-contact-actions .button-outline"]],
     ] as const) {
       await page.goto(path);
       await waitForSiteReady(page);

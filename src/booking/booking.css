@@ -9,14 +9,16 @@
   box-shadow: 0 30px 110px #12141026;
   overflow: auto;
   opacity: 0;
-  transform: translateY(14px) scale(0.985);
+  /* Animate the offset, not a transform: a transformed dialog would become the
+     containing block of the fixed accessibility launcher moved inside it. */
+  top: 28px;
   transition:
     opacity 280ms ease,
-    transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
+    top 280ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 .booking-dialog[data-visible="true"] {
   opacity: 1;
-  transform: translateY(0) scale(1);
+  top: 0;
 }
 .booking-dialog::backdrop {
   background: #12141088;
@@ -666,7 +668,7 @@
     transition: none !important;
   }
   .booking-dialog {
-    transform: none;
+    top: 0;
   }
 }
 :root[data-a11y-reduce-motion="true"] .booking-dialog,
@@ -674,7 +676,7 @@
   transition: none !important;
 }
 :root[data-a11y-reduce-motion="true"] .booking-dialog {
-  transform: none;
+  top: 0;
 }
 
 .booking-field input {

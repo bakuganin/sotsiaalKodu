@@ -196,6 +196,63 @@ main:focus {
 .pill-arrow svg {
   transition: transform 0.2s;
 }
+/* Secondary actions placed to the right of a primary button. */
+.pill-secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 66px;
+  padding: 6px 28px;
+  border: 1px solid #20251b33;
+  border-radius: 100px;
+  background: transparent;
+  color: var(--ink);
+  font-size: 0.95rem;
+  font-weight: 500;
+  line-height: 1.4;
+  text-decoration: none;
+  transition:
+    border-color 200ms ease,
+    background-color 200ms ease,
+    color 200ms ease;
+}
+.pill-secondary:hover {
+  border-color: var(--brand-forest);
+  background: #f2f3ee;
+  color: var(--brand-forest);
+}
+.pill-secondary svg {
+  flex-shrink: 0;
+  transition: transform 250ms ease;
+}
+.pill-secondary:hover svg {
+  transform: translate(2px, -2px);
+}
+.button-outline {
+  border-color: #26371166;
+  background: transparent;
+  color: var(--brand-canopy);
+}
+.button-outline:hover {
+  border-color: var(--brand-canopy);
+  background: #ffffff59;
+}
+.button-outline svg {
+  transition: transform 250ms ease;
+}
+.button-outline:hover svg {
+  transform: translateX(3px);
+}
+@media (prefers-reduced-motion: reduce) {
+  :is(.pill-secondary, .button-outline) svg {
+    transition: none;
+  }
+}
+:root[data-a11y-reduce-motion="true"]
+  :is(.pill-secondary, .button-outline)
+  svg {
+  transition: none;
+}
 .pill-light {
   background: #fff;
   color: var(--brand-canopy);

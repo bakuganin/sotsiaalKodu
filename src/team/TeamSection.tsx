@@ -1,4 +1,3 @@
-import { tr } from "../i18n";
 import { ArrowUpRight, BookOpen } from "lucide-react";
 import { getContent } from "../content";
 import "./team.css";
@@ -83,67 +82,5 @@ export function TeamList({ onBook }: TeamListProps) {
         );
       })}
     </ul>
-  );
-}
-
-export default function TeamSection() {
-  return (
-    <section
-      id="events"
-      className="community-section container"
-      aria-labelledby="team-title"
-    >
-      <div id="team" className="community-rail" data-motion="copy">
-        <p className="eyebrow">{tr("КОМАНДА И ВСТРЕЧИ")}</p>
-        <p>
-          {tr("Быть рядом")}
-          <br />
-          <span>{tr("Находить опору вместе")}</span>
-        </p>
-      </div>
-      <div className="community-body">
-        <h2
-          id="team-title"
-          className="editorial-statement"
-          data-motion="heading"
-        >
-          {tr("Мы помогаем ")}
-          <span>{tr("найти опору")}</span>{" "}
-          <span className="statement-phrase">
-            <img
-              className="statement-art statement-leaves"
-              src="/images/calm-branch.webp"
-              alt=""
-              width="512"
-              height="512"
-              loading="lazy"
-            />{" "}
-            {tr("слушаем")}
-          </span>{" "}
-          {tr("вашу историю, вместе ищем ")}
-          <span>{tr("подходящую помощь")}</span>
-          {tr(" и создаём встречи")}{" "}
-          <span className="statement-phrase">
-            <img
-              className="statement-art statement-round"
-              src="/images/service-flower.webp"
-              alt=""
-              width="512"
-              height="560"
-              loading="lazy"
-            />{" "}
-            {tr("где")}
-          </span>{" "}
-          {tr("можно ")}
-          <span>{tr("учиться друг у друга")}</span>
-        </h2>
-        <div className="community-footer" data-motion="copy">
-          <a className="community-link" href="/team/">
-            {tr("Познакомиться с командой")}{" "}
-            <ArrowUpRight size={20} aria-hidden="true" />
-          </a>
-        </div>
-      </div>
-    </section>
   );
 }

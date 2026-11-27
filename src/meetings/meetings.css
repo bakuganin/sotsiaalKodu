@@ -1,0 +1,98 @@
+/* "Kohtumised": compact links to the service topics under the intro. */
+.meeting-topics {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 32px;
+  margin: 0 0 36px;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--line);
+}
+.meeting-topics li {
+  min-width: 0;
+  border-bottom: 1px solid var(--line);
+}
+.meeting-topics a {
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr) 20px;
+  align-items: center;
+  gap: 16px;
+  min-height: 72px;
+  padding: 12px 0;
+  color: var(--ink);
+  font-size: 1.1rem;
+  font-weight: 600;
+  line-height: 1.35;
+  text-decoration: none;
+}
+/* Rounded squares with the same service icons as the booking form. */
+.meeting-topic-icon {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  background: #edf1e1;
+  color: var(--brand-forest);
+  transition:
+    background-color 200ms ease,
+    color 200ms ease;
+}
+.meeting-topics a:is(:hover, :focus-visible) .meeting-topic-icon {
+  background: var(--brand-forest);
+  color: #fff;
+}
+.meeting-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 16px;
+}
+/* The trailing arrow only; the service icon sits inside its own square. */
+.meeting-topics a > svg {
+  color: var(--brand-forest);
+  transition: transform 250ms ease;
+}
+.meeting-topics a:is(:hover, :focus-visible) .meeting-topic-title {
+  color: var(--brand-forest);
+}
+.meeting-topics a:hover > svg {
+  transform: translate(3px, -3px);
+}
+@media (max-width: 760px) {
+  .meeting-topics {
+    grid-template-columns: minmax(0, 1fr);
+    margin-bottom: 28px;
+  }
+  .meeting-topics a {
+    grid-template-columns: 44px minmax(0, 1fr) 20px;
+    gap: 14px;
+    min-height: 64px;
+    padding: 10px 0;
+    font-size: 1.02rem;
+  }
+  .meeting-topic-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+  }
+}
+:root:is(
+    [data-a11y-text-size="125"],
+    [data-a11y-text-size="150"],
+    [data-a11y-text-size="200"],
+    [data-a11y-text-spacing="true"]
+  )
+  .meeting-topics {
+  grid-template-columns: minmax(0, 1fr);
+}
+@media (prefers-reduced-motion: reduce) {
+  .meeting-topics a > svg,
+  .meeting-topic-icon {
+    transition: none;
+  }
+}
+:root[data-a11y-reduce-motion="true"]
+  :is(.meeting-topics a > svg, .meeting-topic-icon) {
+  transition: none;
+}

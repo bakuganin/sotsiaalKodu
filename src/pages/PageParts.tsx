@@ -51,16 +51,18 @@ export function PageContact({ onBook }: DetailPageProps) {
         </p>
       </div>
       <div className="detail-contact-actions">
-        <PageBookingButton onClick={() => onBook()} />
-        <button
-          type="button"
-          className="detail-text-link"
-          onClick={() => onBook()}
-          aria-haspopup="dialog"
-        >
-          {t.calm.write}
-          <ArrowRight size={19} aria-hidden="true" />
-        </button>
+        <div className="detail-contact-buttons">
+          <PageBookingButton onClick={() => onBook()} />
+          <button
+            type="button"
+            className="button button-outline"
+            onClick={() => onBook()}
+            aria-haspopup="dialog"
+          >
+            {t.calm.write}
+            <ArrowRight size={19} aria-hidden="true" />
+          </button>
+        </div>
         <p className="detail-small-note">{t.contact.bookNote}</p>
       </div>
     </section>

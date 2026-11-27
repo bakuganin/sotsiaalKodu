@@ -10,19 +10,15 @@ import {
 import {
   ArrowLeft,
   ArrowRight,
-  BriefcaseBusiness,
   CalendarDays,
   Check,
   ChevronLeft,
   ChevronRight,
   Clock3,
-  HandHeart,
-  MessageCircle,
   Phone,
-  Stethoscope,
   X,
-  type LucideIcon,
 } from "lucide-react";
+import { serviceIcon } from "../brand/serviceIcons";
 import { bookingRu } from "./ru";
 import "./booking.css";
 
@@ -40,13 +36,6 @@ const DIALOG_TRANSITION_MS = 280;
 const prefersLessMotion = () =>
   window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
   document.documentElement.dataset.a11yReduceMotion === "true";
-
-const serviceIcons: Record<string, LucideIcon> = {
-  "social-rehabilitation": HandHeart,
-  "work-rehabilitation": BriefcaseBusiness,
-  "paid-services": MessageCircle,
-  "health-services": Stethoscope,
-};
 
 const dateAtNoon = (year: number, month: number, day: number) =>
   new Date(Date.UTC(year, month, day, 12));
@@ -351,7 +340,7 @@ export default function BookingDialog({
             <fieldset className="booking-services">
               <legend className="booking-sr-only">{copy.serviceGroup}</legend>
               {services.map((service) => {
-                const ServiceIcon = serviceIcons[service.id] ?? HandHeart;
+                const ServiceIcon = serviceIcon(service.id);
                 return (
                   <label
                     className={`booking-service ${serviceId === service.id ? "is-selected" : ""}`}

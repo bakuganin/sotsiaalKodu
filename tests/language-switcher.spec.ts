@@ -1,7 +1,8 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page, type Locator } from "./fixtures";
 
-test.use({ siteLocale: "default" });
+// No saved choice; an Estonian system language, unless a test says otherwise.
+test.use({ siteLocale: "default", locale: "et-EE" });
 
 const switcher = (page: Page) =>
   page.locator(".sk-header-actions .language-switcher");
@@ -24,7 +25,7 @@ async function frames(trigger: Locator, selector: string) {
   }, selector);
 }
 
-test("Estonian is the default and switching translates the current page without a reload", async ({
+test("an Estonian system language opens Estonian and switching translates the page without a reload", async ({
   page,
   context,
 }) => {
@@ -39,11 +40,19 @@ test("Estonian is the default and switching translates the current page without 
   await secondTab.goto("http://127.0.0.1:5173/team/");
   const trigger = switcher(page).locator(".language-trigger");
   await trigger.click();
+  // Russian shows the letters RU instead of a flag.
   await expect(switcher(page).getByRole("menuitemradio")).toHaveText([
-    "ETEesti",
+    "Eesti",
     "RUРусский",
-    "ENEnglish",
+    "English",
   ]);
+  await expect(
+    switcher(page).locator(".language-option .language-flag svg"),
+  ).toHaveCount(2);
+  await expect(
+    switcher(page).locator(".language-option .language-flag-text"),
+  ).toHaveText("RU");
+  await expect(trigger.locator(".language-flag svg")).toHaveCount(1);
   await switcher(page)
     .getByRole("menuitemradio", { name: "Русский", exact: true })
     .click();
@@ -266,5 +275,48 @@ test.describe("first visit", () => {
       .click();
     await expect(notice).not.toBeVisible();
     await expect(page.locator("html")).toHaveAttribute("lang", "ru");
+  });
+});
+
+for (const [system, expected] of [
+  ["ru-RU", "ru"],
+  ["en-GB", "en"],
+  ["de-DE", "et"],
+] as const) {
+  test.describe(`system language ${system}`, () => {
+    test.use({ locale: system });
+    test(`opens the site in ${expected} without a saved choice`, async ({
+      page,
+    }) => {
+      await page.goto("/");
+      await expect(page.locator("html")).toHaveAttribute("lang", expected);
+    });
+  });
+}
+
+test.describe("a saved choice", () => {
+  test.use({ locale: "ru-RU" });
+  test("wins over the system language after a reload", async ({ page }) => {
+    await page.goto("/");
+    await expect(page.locator("html")).toHaveAttribute("lang", "ru");
+    await expect(
+      switcher(page).locator(".language-trigger .language-flag"),
+    ).toHaveCount(0);
+    await choose(page, "Eesti");
+    await expect(page.locator("html")).toHaveAttribute("lang", "et");
+    await page.reload();
+    await expect(page.locator("html")).toHaveAttribute("lang", "et");
+  });
+});
+
+test.describe("search crawlers", () => {
+  test.use({
+    locale: "en-US",
+    userAgent:
+      "Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)",
+  });
+  test("get the Estonian version", async ({ page }) => {
+    await page.goto("/");
+    await expect(page.locator("html")).toHaveAttribute("lang", "et");
   });
 });

@@ -101,6 +101,87 @@ test("home cards, menu and booking offer the same four services", async ({
   }
 });
 
+test("Kohtumised lists the service topics and books a meeting", async ({
+  page,
+}) => {
+  await page.goto("/");
+  const meetings = page.locator("#events");
+  // The original statement stays; the topics and actions come after it.
+  await expect(meetings.getByRole("heading", { level: 2 })).toContainText(
+    "Мы помогаем",
+  );
+  const topics = meetings.getByRole("list", { name: "Темы встреч" });
+  await expect(topics.getByRole("link")).toHaveText(
+    blocks.map(([, title]) => title),
+  );
+  await expect(topics.locator(".meeting-topic-icon svg")).toHaveCount(4);
+  for (const [id, title] of blocks) {
+    await expect(
+      topics.getByRole("link", { name: title, exact: true }),
+    ).toHaveAttribute("href", `/services/#${id}`);
+  }
+  await expect(
+    meetings.getByRole("link", { name: "Познакомиться с командой" }),
+  ).toHaveAttribute("href", "/team/");
+  // The three situation cards stay below as their own block.
+  await expect(page.locator(".support-situation")).toHaveCount(3);
+  await meetings.getByRole("button", { name: "Записаться на приём" }).click();
+  await expect(page.locator("dialog.booking-dialog")).toBeVisible();
+});
+
+test("the accessibility button stays in its screen corner over the booking form", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto("/");
+  const launcher = page.locator(".a11y-launcher");
+  const before = await launcher.boundingBox();
+  await page.locator(".hero-actions .pill-button").click();
+  const booking = page.locator("dialog.booking-dialog");
+  await expect(booking).toBeVisible();
+  // The launcher moves into the modal to stay usable, but keeps its place.
+  await expect(booking.locator(".a11y-launcher")).toHaveCount(1);
+  const inside = await booking.locator(".a11y-launcher").boundingBox();
+  expect(Math.abs(inside!.x - before!.x)).toBeLessThanOrEqual(1);
+  expect(Math.abs(inside!.y - before!.y)).toBeLessThanOrEqual(1);
+  const dialogBox = await booking.boundingBox();
+  expect(inside!.x + inside!.width).toBeLessThan(dialogBox!.x);
+});
+
+test("the contact block puts the secondary button to the right of booking", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto("/services/");
+  const buttons = page.locator(".detail-contact-buttons > button");
+  await expect(buttons).toHaveCount(2);
+  const [booking, write] = await buttons.evaluateAll((items) =>
+    items.map((item) => item.getBoundingClientRect().toJSON()),
+  );
+  expect(Math.abs(write.top - booking.top)).toBeLessThanOrEqual(1);
+  expect(write.left).toBeGreaterThan(booking.right);
+  await expect(buttons.nth(1)).toHaveText("Написать нам");
+});
+
+test("services keep their picture in view while the list scrolls", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto("/services/");
+  const article = page.locator("article#social-rehabilitation");
+  const visual = article.locator(".services-detail-visual");
+  await expect(visual).toHaveCSS("position", "sticky");
+  await article.evaluate((element) =>
+    window.scrollTo({
+      top: element.getBoundingClientRect().top + window.scrollY + 500,
+      behavior: "instant",
+    }),
+  );
+  const box = await visual.boundingBox();
+  expect(box!.y).toBeGreaterThanOrEqual(110);
+  expect(box!.y).toBeLessThanOrEqual(130);
+});
+
 test.describe("Estonian", () => {
   test.use({ siteLocale: "et" });
 

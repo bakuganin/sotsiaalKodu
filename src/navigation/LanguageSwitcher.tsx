@@ -1,5 +1,6 @@
 import { useEffect, useId, useRef, useState, type KeyboardEvent } from "react";
-import { Check, ChevronDown, Globe2 } from "lucide-react";
+import { Check, ChevronDown } from "lucide-react";
+import { LanguageFlag } from "./LanguageFlag";
 import { languages, setLocale, tr, useLocale, type Locale } from "../i18n";
 import "./language-switcher.css";
 
@@ -82,7 +83,8 @@ export default function LanguageSwitcher() {
         aria-expanded={open}
         onClick={() => (open ? setOpen(false) : show())}
       >
-        <Globe2 size={17} aria-hidden="true" />
+        {/* Russian already reads "RU" next to it, so it gets no badge here. */}
+        {locale !== "ru" && <LanguageFlag code={locale} />}
         <span>{locale.toUpperCase()}</span>
         <ChevronDown
           className="language-chevron"
@@ -112,9 +114,7 @@ export default function LanguageSwitcher() {
             lang={code}
             onClick={() => choose(code)}
           >
-            <span className="language-code" aria-hidden="true">
-              {code.toUpperCase()}
-            </span>
+            <LanguageFlag code={code} />
             <span>{name}</span>
             {locale === code && <Check size={16} aria-hidden="true" />}
           </button>

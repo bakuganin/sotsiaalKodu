@@ -88,15 +88,21 @@ test("homepage loads Russian content, the illustration and four services without
         ),
     )
     .toBe(true);
-  await expect(
-    page
-      .locator("#events")
-      .getByRole("link", { name: "Познакомиться с командой" }),
-  ).toHaveAttribute("href", "/team/");
+  await expect(page.locator("#events .meeting-topics a")).toHaveCount(4);
   await expect(
     page.locator(".hero-section a[href^='#/services/']"),
   ).toHaveCount(0);
   expect(errors).toEqual([]);
+});
+
+test("the footer credit is a followed link to Tarkva", async ({ page }) => {
+  await page.goto("/");
+  const credit = page
+    .locator(".site-footer")
+    .getByRole("link", { name: "Code&Design by Tarkva.ee" });
+  await expect(credit).toHaveAttribute("href", "https://tarkva.ee/");
+  await expect(credit).toHaveAttribute("target", "_blank");
+  await expect(credit).not.toHaveAttribute("rel", /nofollow|sponsored|ugc/);
 });
 
 test("service links are SPA routes and browser back closes the service", async ({

@@ -181,7 +181,10 @@
   background: white;
   scroll-margin-top: 24px;
 }
+/* The picture stays in view while the long specialist list scrolls past. */
 .services-detail-visual {
+  position: sticky;
+  top: 120px;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -320,7 +323,8 @@
 }
 .detail-contact {
   display: grid;
-  grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+  /* Room for the booking button and "Write to us" side by side. */
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
   align-items: center;
   gap: 48px;
   padding: clamp(28px, 5vw, 64px);
@@ -352,6 +356,12 @@
 .detail-contact-actions .detail-small-note {
   max-width: 290px;
   color: var(--brand-canopy);
+}
+.detail-contact-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
 }
 .detail-contact .detail-text-link {
   color: var(--brand-canopy);
@@ -483,6 +493,7 @@
     border-radius: 24px;
   }
   .services-detail-visual {
+    position: static;
     display: grid;
     grid-template-columns: auto minmax(0, 1fr);
     width: 100%;
@@ -562,6 +573,7 @@ html:is([data-a11y-text-size="150"], [data-a11y-text-size="200"])
 }
 html:is([data-a11y-text-size="150"], [data-a11y-text-size="200"])
   .services-detail-visual {
+  position: static;
   max-width: 380px;
 }
 @media (max-width: 1000px) {

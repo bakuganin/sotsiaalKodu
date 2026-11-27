@@ -405,11 +405,15 @@ html[data-a11y-contrast]:not([data-a11y-contrast="original"]) .a11y-launcher {
   border-color: var(--a11y-bg) !important;
   outline: 2px solid var(--a11y-fg);
 }
-@media (max-width: 600px) {
+/* Where a dialog reaches the bottom-left corner, keep its last buttons clear
+   of the launcher that stays there. */
+@media (max-width: 920px) {
   .booking-dialog:has(.a11y-launcher) .booking-shell,
   .content-dialog:has(.a11y-launcher) {
     padding-bottom: 88px;
   }
+}
+@media (max-width: 600px) {
   .a11y-launcher {
     width: 52px;
     height: 52px;
