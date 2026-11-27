@@ -214,8 +214,7 @@ test("normal-motion service and team pages retain navigation, profiles and booki
   await expect(booking(page)).not.toBeVisible();
   await page.locator('#main-navigation a[href="/team/"]').click();
   await expect(page).toHaveURL(/\/team\/$/);
-  await page.getByRole("button", { name: "Эдуард Ист", exact: true }).click();
-  const profile = page.getByRole("region", { name: "Эдуард Ист", exact: true });
+  const profile = page.locator("#natalia");
   await expect(profile).toBeVisible();
   await profile
     .getByRole("button", { name: "Связаться с нами", exact: true })
@@ -378,7 +377,7 @@ test("normal motion fits narrow screens during home and internal-page reveals", 
     }
   }
 
-  // Enlarged biographies make the team gallery much taller. A perspective
+  // Enlarged text makes the team list much taller. A perspective
   // transform must not project that offscreen content beyond the viewport.
   await page.setViewportSize({ width: 320, height: 568 });
   await page.addInitScript(() => {
@@ -388,14 +387,14 @@ test("normal motion fits narrow screens during home and internal-page reveals", 
     );
   });
   await page.goto("/team/");
-  const gallery = page.locator(".team-gallery");
+  const gallery = page.locator(".team-list");
   await expect(gallery).toHaveAttribute("data-motion-state", "pending");
   await page.evaluate(() => document.fonts.ready);
   expect(
     await page.evaluate(
       () => document.documentElement.scrollWidth - innerWidth,
     ),
-    "320px / 200% text while the team gallery is still pending",
+    "320px / 200% text while the team list is still pending",
   ).toBeLessThanOrEqual(1);
   const galleryReveal = await gallery.evaluate(async (element) => {
     const node = element as HTMLElement;
@@ -615,7 +614,7 @@ test.describe("first visit", () => {
     await expect(booking(page)).toBeVisible();
     await page.keyboard.press("Escape");
     await expect(booking(page)).not.toBeVisible();
-    await hero.locator(".hero-shortcut").first().click();
+    await page.locator('.services-grid a[href="#/services/home-help"]').click();
     const service = page.getByRole("dialog", {
       name: "Помощь на дому",
       exact: true,

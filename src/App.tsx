@@ -9,7 +9,6 @@ import {
   House,
   Mail,
   Phone,
-  Plus,
 } from "lucide-react";
 import { getContent, organization } from "./content";
 import type { Service } from "./content/ru";
@@ -248,24 +247,6 @@ export default function App() {
                       </span>
                     </button>
                   </div>
-                </div>
-                <div className="hero-shortcuts">
-                  {[t.services[3], t.services[1]].map((item, index) => (
-                    <a
-                      href={`#/services/${item.id}`}
-                      key={item.id}
-                      className="hero-shortcut"
-                      onClick={(e) => {
-                        rememberContentOrigin(e.currentTarget);
-                      }}
-                    >
-                      <ServiceArt type={item.icon} />
-                      <span>{t.calm.heroLinks[index]}</span>
-                      <span className="shortcut-plus">
-                        <Plus size={17} />
-                      </span>
-                    </a>
-                  ))}
                 </div>
                 <div className="hero-support">
                   <p className="eyebrow">{t.calm.heroSupport}</p>

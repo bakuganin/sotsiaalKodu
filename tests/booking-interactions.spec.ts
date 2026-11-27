@@ -30,7 +30,6 @@ test("contact actions open the same form in place on desktop and mobile", async 
         "/team/",
         [
           ".team-natalia .team-contact-link",
-          ".team-eduard .team-contact-link",
           ".detail-contact-actions .detail-text-link",
         ],
       ],
@@ -40,11 +39,6 @@ test("contact actions open the same form in place on desktop and mobile", async 
       await waitForSiteReady(page);
       await page.evaluate(() => document.fonts.ready);
       for (const selector of selectors) {
-        if (path === "/team/" && selector.includes(".team-contact-link")) {
-          await page
-            .locator(selector.replace(".team-contact-link", ".team-portrait"))
-            .click();
-        }
         const trigger = page.locator(selector);
         await trigger.scrollIntoViewIfNeeded();
         await trigger.focus();

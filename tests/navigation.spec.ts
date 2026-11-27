@@ -3,10 +3,18 @@ import { closeAccessibility, openAccessibility } from "./accessibility-helpers";
 
 const homeHelp = (page: Page) =>
   page.getByRole("dialog", { name: "Помощь на дому", exact: true });
-const heroTrigger = (page: Page) =>
-  page.locator('.hero-shortcut[href="#/services/home-help"]');
 const gridTrigger = (page: Page) =>
   page.locator('.services-grid a[href="#/services/home-help"]');
+
+// The first screen has no service shortcuts; open the service from the top as a direct link.
+async function openServiceAtTop(page: Page) {
+  await page.evaluate(() => window.scrollTo({ top: 0, behavior: "instant" }));
+  await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0);
+  await page.evaluate(() => {
+    location.hash = "#/services/home-help";
+  });
+  await expect(homeHelp(page)).toBeVisible();
+}
 const navigation = (page: Page) =>
   page.getByRole("navigation", { name: "Основная навигация" });
 
@@ -100,7 +108,7 @@ async function resetToTop(page: Page) {
   await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0);
 }
 
-test("closing a hero service with X, Escape or backdrop keeps scroll and opener focus", async ({
+test("closing a service card with X, Escape or backdrop keeps scroll and opener focus", async ({
   page,
 }) => {
   await page.emulateMedia({ reducedMotion: "no-preference" });
@@ -110,7 +118,7 @@ test("closing a hero service with X, Escape or backdrop keeps scroll and opener 
   await page.evaluate(() => window.scrollTo({ top: 70, behavior: "instant" }));
 
   for (const closing of ["button", "escape", "backdrop"] as const) {
-    const trigger = heroTrigger(page);
+    const trigger = gridTrigger(page);
     // Measure after Playwright reveals the trigger, so its automatic scrolling
     // cannot be mistaken for a jump caused by opening or closing the dialog.
     await trigger.scrollIntoViewIfNeeded();
@@ -204,7 +212,7 @@ test("services CTA and desktop/mobile navigation scroll smoothly, including a re
   await page.setViewportSize({ width: 1440, height: 1000 });
   await page.goto("/");
   await page.evaluate(() => document.fonts.ready);
-  await heroTrigger(page).click();
+  await openServiceAtTop(page);
   const allServices = homeHelp(page).getByText("Все услуги", { exact: true });
   await expect(allServices).toBeVisible();
   expectSmooth(await sampleActivation(allServices));
@@ -259,7 +267,7 @@ test("system and accessibility reduced motion make services CTA and navigation i
         "true",
       );
     }
-    await heroTrigger(page).click();
+    await openServiceAtTop(page);
     expectInstant(
       await sampleActivation(
         homeHelp(page).getByText("Все услуги", { exact: true }),

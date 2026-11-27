@@ -32,7 +32,7 @@
 
 :root[data-a11y-hide-images="true"]
   :is(main, .site-footer, .content-dialog)
-  img:not(.team-photo, [src^="/images/team-"]) {
+  img {
   visibility: hidden;
 }
 
@@ -136,7 +136,7 @@
     padding-block: 36px;
   }
 
-  :is(.hero-label, .hero-image, .hero-copy, .hero-support, .hero-shortcuts) {
+  :is(.hero-label, .hero-image, .hero-copy, .hero-support) {
     position: static;
     inset: auto;
     transform: none;
@@ -170,9 +170,6 @@
   .hero-support > p:not(.eyebrow) {
     font-size: 1.1rem;
     max-width: 55ch;
-  }
-  .hero-shortcuts {
-    display: none;
   }
 
   :is(.pill-button, .button, .booking-primary, .booking-back) {
@@ -305,77 +302,15 @@
     min-width: 2ch;
   }
 
-  .team-gallery {
-    flex-direction: column;
+  .team-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-  .team-card,
-  .team-card[data-active="true"] {
-    flex: none;
-    width: 100%;
-    flex-direction: column;
-  }
-  .team-portrait,
-  .team-card[data-active="true"] .team-portrait {
-    display: flex;
-    align-items: flex-end;
-    flex: none;
-    width: 100%;
+  .team-member {
     min-height: 0;
-    height: auto;
-    padding: 24px;
-    gap: 16px;
   }
-  .team-card[data-active="true"] .team-portrait {
-    min-height: 360px;
-  }
-  .team-person-caption {
-    position: relative;
-    inset: auto;
-    width: 100%;
-    z-index: 1;
-  }
-  .team-card[data-active="false"] .team-person-caption {
-    display: none;
-  }
-  .team-card[data-active="true"] :is(.team-compact-name, .team-open-mark) {
-    display: none;
-  }
-  .team-compact-name {
-    position: relative;
-    inset: auto;
-    writing-mode: horizontal-tb;
-    transform: none;
-    translate: none;
-    white-space: normal;
-    z-index: 1;
-  }
-  .team-portrait-index {
-    display: none;
-  }
-  .team-open-mark {
-    position: relative;
-    inset: auto;
-    transform: none;
-    margin-left: auto;
-    flex: 0 0 30px;
-    z-index: 1;
-  }
-  .team-profile-clip {
-    flex: none;
-    grid-template-rows: 0fr;
-  }
-  .team-card[data-active="true"] .team-profile-clip {
-    grid-template-rows: 1fr;
-  }
-  .team-profile-inner {
-    min-height: 0;
+  .team-member-featured {
+    grid-template-columns: minmax(0, 1fr);
     padding: 32px;
-  }
-  .team-person-caption :is(h2, h3) {
-    font-size: 1.8rem;
-  }
-  .team-topics li {
-    max-width: 100%;
   }
 
   .contact-panels,
@@ -557,9 +492,12 @@
       .principle-card,
       .story-circle,
       .story-photo > div,
-      .team-profile-inner
+      .team-member-featured
     ) {
       padding: 24px;
+    }
+    .team-list {
+      grid-template-columns: minmax(0, 1fr);
     }
     .story-card h2 {
       font-size: clamp(
@@ -581,14 +519,11 @@
     .faq-list .accordion-trigger {
       gap: 12px;
     }
-    .team-person-caption :is(h2, h3) {
+    .team-member-featured .team-member-name {
       font-size: 1.8rem;
     }
     .team-profile-lead {
       font-size: 1.775rem;
-    }
-    .team-compact-name {
-      font-size: 1.425rem;
     }
     .contact-heading h2 {
       font-size: 2.6rem;
@@ -657,7 +592,7 @@
     .contact-heading h2 {
       font-size: 2.4rem;
     }
-    .team-person-caption :is(h2, h3) {
+    .team-member-featured .team-member-name {
       font-size: 1.65rem;
     }
     .pill-button {

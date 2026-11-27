@@ -1,7 +1,7 @@
 import { tr } from "../i18n";
 import { ArrowRight } from "lucide-react";
 import { getContent } from "../content";
-import { TeamGallery } from "../team/TeamSection";
+import { TeamList } from "../team/TeamSection";
 import { PageBreadcrumb, PageContact, type DetailPageProps } from "./PageParts";
 import "./pages.css";
 
@@ -39,7 +39,7 @@ export default function TeamPage({ onBook }: DetailPageProps) {
           className="people-team"
           aria-label={tr("Команда Sotsiaal Kodu")}
         >
-          <TeamGallery onBook={onBook} memberAnchors nameHeadingLevel={2} />
+          <TeamList onBook={onBook} />
         </section>
         <section
           className="people-approach"

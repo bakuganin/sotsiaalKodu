@@ -1,7 +1,6 @@
 import { expect, test, type Page } from "./fixtures";
 
 const detail = (page: Page) => page.locator("dialog.content-dialog");
-const homeHelp = '.hero-shortcut[href="#/services/home-help"]';
 const homeHelpCard = '.service-card[href="#/services/home-help"]';
 const support = '.service-card[href="#/services/support-person"]';
 
@@ -56,7 +55,7 @@ test("service details animate on desktop and mobile, retaining content and the s
   for (const width of [1440, 320]) {
     await page.setViewportSize({ width, height: 1000 });
     await visit(page);
-    const selector = width < 768 ? homeHelpCard : homeHelp;
+    const selector = homeHelpCard;
     const trigger = page.locator(selector);
     await trigger.scrollIntoViewIfNeeded();
     await trigger.focus();
@@ -110,7 +109,7 @@ test("Escape and backdrop clicks use the same exit transition and preserve the d
   await visit(page);
 
   for (const [selector, action] of [
-    [homeHelp, "escape"],
+    [homeHelpCard, "escape"],
     ['.service-card[href="#/services/counselling"]', "backdrop"],
   ] as const) {
     const trigger = page.locator(selector);
@@ -227,7 +226,7 @@ test("a new service route during exit cancels the pending close and displays the
 }) => {
   await page.emulateMedia({ reducedMotion: "no-preference" });
   await visit(page);
-  await page.locator(homeHelp).click();
+  await page.locator(homeHelpCard).click();
   await expect(detail(page)).toHaveCSS("opacity", "1");
   const state = await page.evaluate(async () => {
     const dialog =

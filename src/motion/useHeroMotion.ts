@@ -237,25 +237,6 @@ function createHeroMotion(
       760,
       500,
     );
-    // Keep focusable card bounds fixed: moving them during an entrance can
-    // retrigger the browser's automatic reveal and shift the document scroll.
-    scene.querySelectorAll(".hero-shortcut").forEach((shortcut, index) =>
-      animate(
-        shortcut,
-        [
-          {
-            clipPath: "inset(8% 0 12% 0 round 30px)",
-            opacity: 0.15,
-          },
-          {
-            clipPath: "inset(-4px -4px -18px -4px round 23px)",
-            opacity: 1,
-          },
-        ],
-        780,
-        470 + index * 110,
-      ),
-    );
     scene
       .querySelectorAll(".hero-support > *")
       .forEach((element, index) =>

@@ -16,13 +16,13 @@ test("contact page survives direct visits and reload, with real communication li
   const cards = page.getByRole("list", { name: "Контакты и полезные ссылки" });
   await expect(
     cards.getByRole("link", { name: "Позвонить нам" }),
-  ).toHaveAttribute("href", "tel:+37253049699");
+  ).toHaveAttribute("href", "tel:+37253495001");
   await expect(
     cards.getByRole("link", { name: "Написать нам" }),
   ).toHaveAttribute("href", "mailto:natalia.umarova@gmail.com");
   const details = page.locator("#contact-details");
-  await expect(details.locator('a[href="tel:+37253049699"]')).toContainText(
-    "+372 5304 9699",
+  await expect(details.locator('a[href="tel:+37253495001"]')).toContainText(
+    "+372 5349 5001",
   );
   await expect(
     details.locator('a[href="mailto:natalia.umarova@gmail.com"]'),

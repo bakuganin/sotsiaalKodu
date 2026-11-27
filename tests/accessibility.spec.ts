@@ -174,8 +174,6 @@ test("all preferences persist after reload and reset restores the original appea
   );
   await expect(paragraph).toHaveCSS("cursor", /url\(/);
   await expect(page.locator(".hero-image img")).not.toBeVisible();
-  await page.goto("/team/");
-  await expect(page.locator(".team-photo").first()).toBeVisible();
   await page.goto("/");
   const guide = page.locator(".a11y-reading-guide");
   await expect(guide).toBeVisible();
@@ -347,7 +345,7 @@ test("320px supports every control and booking at 200% text with extra spacing",
   await expectFitsViewport(page);
 });
 
-test("the motion preference stops team transitions even without an OS motion preference", async ({
+test("the motion preference stops the team list reveal even without an OS motion preference", async ({
   page,
 }) => {
   await page.emulateMedia({ reducedMotion: "no-preference" });
@@ -361,21 +359,19 @@ test("the motion preference stops team transitions even without an OS motion pre
     const section = page.locator(".people-team");
     await section.scrollIntoViewIfNeeded();
     const running = await section.evaluate(async (node) => {
-      node
-        .querySelector<HTMLButtonElement>(".team-eduard .team-portrait")!
-        .click();
       await new Promise<void>((resolve) =>
-        requestAnimationFrame(() => resolve()),
+        requestAnimationFrame(() => requestAnimationFrame(() => resolve())),
       );
       return node
         .getAnimations({ subtree: true })
         .filter((animation) => animation.playState === "running").length;
     });
     expect(running).toBe(0);
-    await expect(
-      section.getByRole("button", { name: "Эдуард Ист", exact: true }),
-    ).toHaveAttribute("aria-expanded", "true");
-    await expect(page.locator("#team-panel-eduard")).toBeVisible();
+    await expect(section.locator(".team-list")).not.toHaveAttribute(
+      "data-motion-state",
+      "running",
+    );
+    await expect(section.locator(".team-member")).toHaveCount(8);
   }
 });
 

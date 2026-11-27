@@ -369,7 +369,7 @@ html[data-a11y-contrast]:not([data-a11y-contrast="original"])
     textarea,
     .service-card,
     .hero-panels > span,
-    .team-card
+    .team-member
   ) {
   border: 1px solid var(--a11y-fg) !important;
 }
@@ -395,13 +395,6 @@ html[data-a11y-contrast]:not([data-a11y-contrast="original"])
   :where(*) {
   color: var(--a11y-bg) !important;
   background-color: var(--a11y-fg) !important;
-}
-html[data-a11y-contrast]:not([data-a11y-contrast="original"])
-  .team-portrait-shade {
-  background: transparent !important;
-}
-html[data-a11y-contrast]:not([data-a11y-contrast="original"]) .team-photo {
-  filter: none;
 }
 html[data-a11y-contrast]:not([data-a11y-contrast="original"]) button:disabled {
   opacity: 0.55;

@@ -17,8 +17,9 @@ export const organization = {
   publicName: "Sotsiaal Kodu",
   name: "Sotsiaalsete Teenuste Kodu OÜ",
   registryCode: "17591732",
-  phone: "+37253049699",
-  phoneDisplay: "+372 5304 9699",
+  // Natalia Umarova's mobile, provided by the client; it replaces the registry number.
+  phone: "+37253495001",
+  phoneDisplay: "+372 5349 5001",
   email: "natalia.umarova@gmail.com",
   legalAddress: "Tuleviku tn 7, 20307 Narva, Ida-Virumaa, Эстония",
   registeredAddress: "Ida-Viru maakond, Narva linn, Tuleviku tn 7, 20307",

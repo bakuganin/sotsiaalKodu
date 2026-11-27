@@ -55,9 +55,9 @@
   animation: site-object 1200ms var(--motion-unfold) both;
   animation-delay: calc(var(--motion-delay, 0ms) + 100ms);
 }
-/* The mobile gallery can be several screens tall: reveal its shape without
+/* The mobile team list can be several screens tall: reveal its shape without
    perspective stretching its bounds when larger text is enabled. */
-.team-gallery[data-motion="card"][data-motion-state="running"] {
+.team-list[data-motion="card"][data-motion-state="running"] {
   animation-name: site-aperture;
 }
 [data-motion="aperture"][data-motion-state="pending"] {

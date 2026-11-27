@@ -90,14 +90,12 @@ test("homepage loads Russian content, the illustration and four services without
     .toBe(true);
   await expect(
     page
-      .locator("#team")
-      .getByRole("button", { name: "Наталья Умарова", exact: true }),
-  ).toBeVisible();
+      .locator("#events")
+      .getByRole("link", { name: "Познакомиться с командой" }),
+  ).toHaveAttribute("href", "/team/");
   await expect(
-    page
-      .locator("#team")
-      .getByRole("button", { name: "Эдуард Ист", exact: true }),
-  ).toBeVisible();
+    page.locator(".hero-section a[href^='#/services/']"),
+  ).toHaveCount(0);
   expect(errors).toEqual([]);
 });
 

@@ -259,19 +259,13 @@ test("standalone services and team survive direct visits and reload with distinc
       await expect(booking).not.toBeVisible();
       await expect(page).toHaveURL(/\/services\/$/);
     } else {
-      for (const [id, name] of [
-        ["natalia", "Наталья Умарова"],
-        ["eduard", "Эдуард Ист"],
-      ]) {
-        const portrait = page.getByRole("button", { name, exact: true });
-        await expect(portrait).toBeVisible();
-        await portrait.click();
-        await expect(portrait).toHaveAttribute("aria-expanded", "true");
-        await expect(page.locator(`#team-panel-${id}`)).toBeVisible();
-        await expect(
-          page.locator('.team-card[data-active="true"]'),
-        ).toHaveCount(1);
-      }
+      await expect(page.locator(".team-member")).toHaveCount(8);
+      await expect(
+        page.getByRole("heading", { level: 2, name: "Наталья Умарова" }),
+      ).toBeVisible();
+      await expect(page.locator("#natalia")).toContainText(
+        "PhD · Социальная педагогика",
+      );
     }
     await expectNoOverflow(page);
   }
