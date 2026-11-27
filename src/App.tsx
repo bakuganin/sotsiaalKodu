@@ -26,6 +26,7 @@ import PrinciplesScene from "./principles/PrinciplesScene";
 import IntroComposition from "./motion/IntroComposition";
 import useSiteMotion from "./motion/useSiteMotion";
 import useHeroMotion from "./motion/useHeroMotion";
+import useSmoothScroll from "./motion/useSmoothScroll";
 import { usePageMotionGate } from "./motion/PageMotion";
 import { AnimatedAccordion } from "./accordion/AnimatedAccordion";
 import AccessibilityWidget from "./accessibility/AccessibilityWidget";
@@ -91,6 +92,7 @@ export default function App() {
   );
   useSiteMotion(siteRef, page, motionPaused);
   useHeroMotion(heroRef, motionPaused);
+  useSmoothScroll();
 
   useEffect(() => {
     document.documentElement.lang = t.locale;
@@ -690,10 +692,10 @@ export default function App() {
             <p>{service.forWhom}</p>
             <h3>{t.details.includes}</h3>
             <ul className="detail-list">
-              {service.includes.map((item) => (
-                <li key={item}>
+              {service.items.map((item) => (
+                <li key={item.id}>
                   <Check size={17} />
-                  {item}
+                  {item.title}
                 </li>
               ))}
             </ul>

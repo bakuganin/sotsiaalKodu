@@ -10,16 +10,16 @@ import {
 import {
   ArrowLeft,
   ArrowRight,
+  BriefcaseBusiness,
   CalendarDays,
   Check,
   ChevronLeft,
   ChevronRight,
   Clock3,
-  GraduationCap,
   HandHeart,
-  House,
   MessageCircle,
   Phone,
+  Stethoscope,
   X,
   type LucideIcon,
 } from "lucide-react";
@@ -42,10 +42,10 @@ const prefersLessMotion = () =>
   document.documentElement.dataset.a11yReduceMotion === "true";
 
 const serviceIcons: Record<string, LucideIcon> = {
-  counselling: MessageCircle,
-  "support-person": HandHeart,
-  courses: GraduationCap,
-  "home-help": House,
+  "social-rehabilitation": HandHeart,
+  "work-rehabilitation": BriefcaseBusiness,
+  "paid-services": MessageCircle,
+  "health-services": Stethoscope,
 };
 
 const dateAtNoon = (year: number, month: number, day: number) =>

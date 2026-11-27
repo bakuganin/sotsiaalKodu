@@ -1,19 +1,19 @@
 import { expect, test, type Locator, type Page } from "./fixtures";
 import { closeAccessibility, openAccessibility } from "./accessibility-helpers";
 
-const homeHelp = (page: Page) =>
-  page.getByRole("dialog", { name: "Помощь на дому", exact: true });
+const healthDialog = (page: Page) =>
+  page.getByRole("dialog", { name: "Услуги здравоохранения", exact: true });
 const gridTrigger = (page: Page) =>
-  page.locator('.services-grid a[href="#/services/home-help"]');
+  page.locator('.services-grid a[href="#/services/health-services"]');
 
 // The first screen has no service shortcuts; open the service from the top as a direct link.
 async function openServiceAtTop(page: Page) {
   await page.evaluate(() => window.scrollTo({ top: 0, behavior: "instant" }));
   await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0);
   await page.evaluate(() => {
-    location.hash = "#/services/home-help";
+    location.hash = "#/services/health-services";
   });
-  await expect(homeHelp(page)).toBeVisible();
+  await expect(healthDialog(page)).toBeVisible();
 }
 const navigation = (page: Page) =>
   page.getByRole("navigation", { name: "Основная навигация" });
@@ -124,11 +124,11 @@ test("closing a service card with X, Escape or backdrop keeps scroll and opener 
     await trigger.scrollIntoViewIfNeeded();
     const before = await settledScroll(page);
     await trigger.click();
-    await expect(homeHelp(page)).toBeVisible();
+    await expect(healthDialog(page)).toBeVisible();
     expect(await page.evaluate(() => window.scrollY)).toBeCloseTo(before, 0);
 
     if (closing === "button") {
-      await homeHelp(page)
+      await healthDialog(page)
         .getByRole("button", { name: "Закрыть", exact: true })
         .click();
     } else if (closing === "escape") {
@@ -138,7 +138,7 @@ test("closing a service card with X, Escape or backdrop keeps scroll and opener 
       await page.mouse.click(4, 4);
     }
 
-    await expect(homeHelp(page)).not.toBeVisible();
+    await expect(healthDialog(page)).not.toBeVisible();
     await expect(trigger).toBeFocused();
     expect(await settledScroll(page)).toBeCloseTo(before, 0);
     await expect(page).not.toHaveURL(/#\/services\//);
@@ -161,26 +161,26 @@ test("service grid dismissal and browser Back/Forward retain the originating pos
   const before = await settledScroll(page);
   expect(before).toBeGreaterThan(1000);
   await trigger.click();
-  await expect(homeHelp(page)).toBeVisible();
-  await homeHelp(page)
+  await expect(healthDialog(page)).toBeVisible();
+  await healthDialog(page)
     .getByRole("button", { name: "Закрыть", exact: true })
     .click();
-  await expect(homeHelp(page)).not.toBeVisible();
+  await expect(healthDialog(page)).not.toBeVisible();
   await expect(trigger).toBeFocused();
   expect(await settledScroll(page)).toBeCloseTo(before, 0);
 
   await trigger.click();
-  await expect(homeHelp(page)).toBeVisible();
+  await expect(healthDialog(page)).toBeVisible();
   await page.goBack();
-  await expect(homeHelp(page)).not.toBeVisible();
+  await expect(healthDialog(page)).not.toBeVisible();
   await expect(trigger).toBeFocused();
   expect(await settledScroll(page)).toBeCloseTo(before, 0);
   await page.goForward();
-  await expect(page).toHaveURL(/#\/services\/home-help$/);
-  await expect(homeHelp(page)).toBeVisible();
+  await expect(page).toHaveURL(/#\/services\/health-services$/);
+  await expect(healthDialog(page)).toBeVisible();
   expect(await settledScroll(page)).toBeCloseTo(before, 0);
   await page.keyboard.press("Escape");
-  await expect(homeHelp(page)).not.toBeVisible();
+  await expect(healthDialog(page)).not.toBeVisible();
   await expect(trigger).toBeFocused();
   expect(await settledScroll(page)).toBeCloseTo(before, 0);
 });
@@ -188,15 +188,15 @@ test("service grid dismissal and browser Back/Forward retain the originating pos
 test("a direct service URL closes safely even after reload without navigating away", async ({
   page,
 }) => {
-  await page.goto("/#/services/home-help");
-  await expect(homeHelp(page)).toBeVisible();
+  await page.goto("/#/services/health-services");
+  await expect(healthDialog(page)).toBeVisible();
   await page.reload();
-  await expect(homeHelp(page)).toBeVisible();
+  await expect(healthDialog(page)).toBeVisible();
   const before = await page.evaluate(() => window.scrollY);
-  await homeHelp(page)
+  await healthDialog(page)
     .getByRole("button", { name: "Закрыть", exact: true })
     .click();
-  await expect(homeHelp(page)).not.toBeVisible();
+  await expect(healthDialog(page)).not.toBeVisible();
   await expect(page).not.toHaveURL(/#\/services\//);
   expect(new URL(page.url()).pathname).toBe("/");
   expect(new URL(page.url()).origin).toBe("http://127.0.0.1:5173");
@@ -213,10 +213,12 @@ test("services CTA and desktop/mobile navigation scroll smoothly, including a re
   await page.goto("/");
   await page.evaluate(() => document.fonts.ready);
   await openServiceAtTop(page);
-  const allServices = homeHelp(page).getByText("Все услуги", { exact: true });
+  const allServices = healthDialog(page).getByText("Все услуги", {
+    exact: true,
+  });
   await expect(allServices).toBeVisible();
   expectSmooth(await sampleActivation(allServices));
-  await expect(homeHelp(page)).not.toBeVisible();
+  await expect(healthDialog(page)).not.toBeVisible();
   await expect(page).toHaveURL(/#services$/);
   await expectAtSection(page, "services");
 
@@ -270,10 +272,10 @@ test("system and accessibility reduced motion make services CTA and navigation i
     await openServiceAtTop(page);
     expectInstant(
       await sampleActivation(
-        homeHelp(page).getByText("Все услуги", { exact: true }),
+        healthDialog(page).getByText("Все услуги", { exact: true }),
       ),
     );
-    await expect(homeHelp(page)).not.toBeVisible();
+    await expect(healthDialog(page)).not.toBeVisible();
     await expectAtSection(page, "services");
     await resetToTop(page);
     expectInstant(

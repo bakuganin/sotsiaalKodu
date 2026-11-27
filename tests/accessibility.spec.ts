@@ -105,16 +105,16 @@ test("round launcher opens a keyboard modal and supports returning to an active 
   await expect(booking).toBeVisible();
   await expectFocusWithin(page, booking);
   await expect(dialog).not.toBeVisible();
-  await booking.getByText("Помощь на дому", { exact: true }).click();
+  await booking.getByText("Услуги здравоохранения", { exact: true }).click();
   await expect(
-    booking.getByRole("radio", { name: "Помощь на дому", exact: true }),
+    booking.getByRole("radio", { name: "Услуги здравоохранения", exact: true }),
   ).toBeChecked();
   await openAccessibility(page);
   await expectFocusWithin(page, dialog);
   await closeAccessibility(page);
   await expect(booking).toBeVisible();
   await expect(
-    booking.getByRole("radio", { name: "Помощь на дому", exact: true }),
+    booking.getByRole("radio", { name: "Услуги здравоохранения", exact: true }),
   ).toBeChecked();
   await expect(launcher).toBeFocused();
   await page.keyboard.press("Escape");
@@ -316,9 +316,9 @@ test("320px supports every control and booking at 200% text with extra spacing",
   await page.locator(".hero-actions button").click();
   const booking = page.locator("dialog.booking-dialog");
   await expectFitsViewport(page, booking);
-  await booking.getByText("Помощь на дому", { exact: true }).click();
+  await booking.getByText("Услуги здравоохранения", { exact: true }).click();
   await expect(
-    booking.getByRole("radio", { name: "Помощь на дому", exact: true }),
+    booking.getByRole("radio", { name: "Услуги здравоохранения", exact: true }),
   ).toBeChecked();
   await booking.getByRole("button", { name: "Продолжить" }).click();
   await expectFitsViewport(page, booking);

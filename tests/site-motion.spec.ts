@@ -197,18 +197,24 @@ test("normal-motion service and team pages retain navigation, profiles and booki
   await expect(
     page.locator(".detail-page-intro [data-motion=heading]"),
   ).toHaveAttribute("data-motion-state", "settled");
-  await page.locator('.services-index a[href="#home-help"]').click();
-  await expect(page).toHaveURL(/\/services\/#home-help$/);
-  const service = page.locator("#home-help");
+  await page.locator('.services-index a[href="#health-services"]').click();
+  await expect(page).toHaveURL(/\/services\/#health-services$/);
+  const service = page.locator("#health-services");
   await expect(
-    service.getByRole("heading", { name: "Помощь на дому", exact: true }),
+    service.getByRole("heading", {
+      name: "Услуги здравоохранения",
+      exact: true,
+    }),
   ).toBeInViewport();
   await service
-    .getByRole("button", { name: "Записаться на встречу", exact: true })
+    .getByRole("button", { name: "Записаться на приём", exact: true })
     .click();
   await expect(booking(page)).toBeVisible();
   await expect(
-    booking(page).getByRole("radio", { name: "Помощь на дому", exact: true }),
+    booking(page).getByRole("radio", {
+      name: "Услуги здравоохранения",
+      exact: true,
+    }),
   ).toBeChecked();
   await page.keyboard.press("Escape");
   await expect(booking(page)).not.toBeVisible();
@@ -239,13 +245,13 @@ test("keyboard focus and direct section links bypass pending reveals", async ({
   await expect(card).toBeFocused();
   await page.keyboard.press("Enter");
   await expect(
-    page.getByRole("dialog", { name: "Помощь на дому", exact: true }),
+    page.getByRole("dialog", { name: "Услуги здравоохранения", exact: true }),
   ).toBeVisible();
-  await page.goto("/services/#home-help");
-  const linkedHeading = page.locator("#service-title-home-help");
+  await page.goto("/services/#health-services");
+  const linkedHeading = page.locator("#service-title-health-services");
   await expect(linkedHeading).toBeInViewport();
   await expectSettled(linkedHeading);
-  await expectSettled(page.locator("#home-help .services-detail-visual"));
+  await expectSettled(page.locator("#health-services .services-detail-visual"));
 });
 
 test("live system and site motion preferences settle pending and running scenes", async ({
@@ -321,7 +327,7 @@ test("without IntersectionObserver every scene remains readable and usable", asy
   expect(hidden).toBe(0);
   await cards(page).last().click();
   await expect(
-    page.getByRole("dialog", { name: "Помощь на дому", exact: true }),
+    page.getByRole("dialog", { name: "Услуги здравоохранения", exact: true }),
   ).toBeVisible();
   await page.keyboard.press("Escape");
   await expect(page.locator("dialog.content-dialog")).not.toBeVisible();
@@ -614,9 +620,11 @@ test.describe("first visit", () => {
     await expect(booking(page)).toBeVisible();
     await page.keyboard.press("Escape");
     await expect(booking(page)).not.toBeVisible();
-    await page.locator('.services-grid a[href="#/services/home-help"]').click();
+    await page
+      .locator('.services-grid a[href="#/services/health-services"]')
+      .click();
     const service = page.getByRole("dialog", {
-      name: "Помощь на дому",
+      name: "Услуги здравоохранения",
       exact: true,
     });
     await expect(service).toBeVisible();

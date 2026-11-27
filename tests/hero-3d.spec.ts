@@ -127,7 +127,7 @@ async function expectStaticAfterPointer(page: Page) {
 async function checkBooking(page: Page) {
   const trigger = page
     .locator(".hero-actions")
-    .getByRole("button", { name: "Записаться на встречу", exact: true });
+    .getByRole("button", { name: "Записаться на приём", exact: true });
   await trigger.click();
   await expect(booking(page)).toBeVisible();
   await expect(

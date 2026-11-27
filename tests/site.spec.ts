@@ -5,8 +5,8 @@ import {
   setTextSize,
 } from "./accessibility-helpers";
 
-const bookingLabel = "Записаться на встречу";
-const counselling = "Консультирование и менторство";
+const bookingLabel = "Записаться на приём";
+const firstService = "Социальная реабилитация";
 const bookingDialog = (page: Page) => page.locator("dialog.booking-dialog");
 
 async function waitForSiteReady(page: Page) {
@@ -26,7 +26,7 @@ async function openBooking(page: Page) {
   ).toBeVisible();
 }
 
-async function selectService(page: Page, title = counselling) {
+async function selectService(page: Page, title = firstService) {
   const dialog = bookingDialog(page);
   await dialog.getByText(title, { exact: true }).click();
   await expect(
@@ -108,10 +108,12 @@ test("service links are SPA routes and browser back closes the service", async (
     (window as Window & { testDocumentMarker?: string }).testDocumentMarker =
       "original-document";
   });
-  await page.locator('.services-grid a[href="#/services/home-help"]').click();
-  await expect(page).toHaveURL(/#\/services\/home-help$/);
+  await page
+    .locator('.services-grid a[href="#/services/health-services"]')
+    .click();
+  await expect(page).toHaveURL(/#\/services\/health-services$/);
   const dialog = page.getByRole("dialog", {
-    name: "Помощь на дому",
+    name: "Услуги здравоохранения",
     exact: true,
   });
   await expect(dialog).toBeVisible();
@@ -132,10 +134,10 @@ test("service links are SPA routes and browser back closes the service", async (
 test("a direct service URL survives reload and preselects the requested service for booking", async ({
   page,
 }) => {
-  await page.goto("/#/services/support-person");
+  await page.goto("/#/services/work-rehabilitation");
   await waitForSiteReady(page);
   const detail = page.getByRole("dialog", {
-    name: "Услуги опорного лица",
+    name: "Трудовая реабилитация",
     exact: true,
   });
   await expect(detail).toBeVisible();
@@ -147,7 +149,7 @@ test("a direct service URL survives reload and preselects the requested service 
   await expect(bookingDialog(page)).toBeVisible();
   await expect(
     bookingDialog(page).getByRole("radio", {
-      name: "Услуги опорного лица",
+      name: "Трудовая реабилитация",
       exact: true,
     }),
   ).toBeChecked();
@@ -219,7 +221,7 @@ test("booking validates contacts and produces only a demo preview without submit
   await expect(dialog.getByRole("status")).toHaveText(
     "Это пример. Заявка не отправлена и время не забронировано.",
   );
-  await expect(dialog.getByText(counselling, { exact: true })).toBeVisible();
+  await expect(dialog.getByText(firstService, { exact: true })).toBeVisible();
   await expect(dialog.getByText(/15 сентября 2026/)).toBeVisible();
   await expect(
     dialog.getByText("09:30 · Europe/Tallinn", { exact: true }),

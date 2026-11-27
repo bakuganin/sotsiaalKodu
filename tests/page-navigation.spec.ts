@@ -10,7 +10,12 @@ const mobileMenu = (page: Page) =>
   page.getByRole("dialog", { name: "Основная навигация", exact: true });
 const menuToggle = (page: Page) =>
   page.getByRole("button", { name: "Открыть меню", exact: true });
-const serviceIds = ["counselling", "support-person", "courses", "home-help"];
+const serviceIds = [
+  "social-rehabilitation",
+  "work-rehabilitation",
+  "paid-services",
+  "health-services",
+];
 
 async function expectNoOverflow(page: Page) {
   await expect
@@ -119,15 +124,15 @@ test("service category navigation uses a real page path and preserves SPA Back/F
     .getByRole("button", { name: "Услуги", exact: true })
     .click();
   await page
-    .locator('#services-mega-menu a[href="/services/#home-help"]')
+    .locator('#services-mega-menu a[href="/services/#health-services"]')
     .click();
-  await expect(page).toHaveURL(/\/services\/#home-help$/);
+  await expect(page).toHaveURL(/\/services\/#health-services$/);
   await expect(page.getByRole("heading", { level: 1 })).toHaveText(
     "Поддержка, которая подходит вам",
   );
-  await expectAtAnchor(page, "home-help");
+  await expectAtAnchor(page, "health-services");
   await expect(
-    page.getByRole("dialog", { name: "Помощь на дому", exact: true }),
+    page.getByRole("dialog", { name: "Услуги здравоохранения", exact: true }),
   ).not.toBeVisible();
   await expect(page.locator("#services-mega-menu")).not.toBeVisible();
   expect(
@@ -143,11 +148,11 @@ test("service category navigation uses a real page path and preserves SPA Back/F
     "Рядом, когда",
   );
   await page.goForward();
-  await expect(page).toHaveURL(/\/services\/#home-help$/);
-  await expectAtAnchor(page, "home-help");
+  await expect(page).toHaveURL(/\/services\/#health-services$/);
+  await expectAtAnchor(page, "health-services");
   await page.reload();
-  await expect(page).toHaveURL(/\/services\/#home-help$/);
-  await expectAtAnchor(page, "home-help");
+  await expect(page).toHaveURL(/\/services\/#health-services$/);
+  await expectAtAnchor(page, "health-services");
   await desktopNavigation(page)
     .getByRole("link", { name: "Команда", exact: true })
     .click();
@@ -244,14 +249,14 @@ test("standalone services and team survive direct visits and reload with distinc
         ).toBeVisible();
       }
       await page
-        .locator("article#support-person")
-        .getByRole("button", { name: "Записаться на встречу", exact: true })
+        .locator("article#work-rehabilitation")
+        .getByRole("button", { name: "Записаться на приём", exact: true })
         .click();
       const booking = page.locator("dialog.booking-dialog");
       await expect(booking).toBeVisible();
       await expect(
         booking.getByRole("radio", {
-          name: "Услуги опорного лица",
+          name: "Трудовая реабилитация",
           exact: true,
         }),
       ).toBeChecked();
@@ -354,7 +359,7 @@ test("mobile navigation animates in and out, then hands focus to booking after t
   await expect(mobileMenu(page)).not.toBeVisible();
   await menuToggle(page).click();
   await mobileMenu(page)
-    .getByRole("button", { name: "Записаться на встречу", exact: true })
+    .getByRole("button", { name: "Записаться на приём", exact: true })
     .click();
   await expect(mobileMenu(page)).not.toBeVisible();
   const booking = page.locator("dialog.booking-dialog");

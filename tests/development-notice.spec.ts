@@ -235,10 +235,10 @@ test("a direct service link queues its dialog until the notice finishes closing"
       subtree: true,
     });
   });
-  await page.goto("/?loader=0#/services/home-help");
+  await page.goto("/?loader=0#/services/health-services");
   await expectNotice(page);
   const service = page.getByRole("dialog", {
-    name: "Помощь на дому",
+    name: "Услуги здравоохранения",
     exact: true,
   });
   await expect(service).not.toBeVisible();

@@ -235,42 +235,67 @@
   font-weight: 550;
   color: var(--brand-canopy);
 }
-.services-detail-columns {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 32px;
+.services-detail-for {
   padding-top: 30px;
   margin-top: 30px;
   border-top: 1px solid var(--line);
 }
-.services-detail-columns h3 {
+.services-detail-for h3,
+.services-detail-items-label {
   margin-bottom: 14px;
   font-family: inherit;
   font-size: 1rem;
   font-weight: 650;
   line-height: 1.4;
+  color: var(--ink);
 }
-.services-detail-columns p,
-.services-detail-columns li {
+.services-detail-for p {
   color: var(--muted);
   font-size: 1rem;
   line-height: 1.6;
 }
-.services-detail-columns ul {
-  display: grid;
-  gap: 12px;
-  padding: 0;
-  margin: 0;
-  list-style: none;
+.services-detail-items {
+  margin-top: 30px;
 }
-.services-detail-columns li {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
-  gap: 10px;
+.services-detail-items-label {
+  margin-bottom: 6px;
 }
-.services-detail-columns li svg {
-  margin-top: 4px;
+/* Specialist list: each title opens a short description, like "Lisainfo". */
+.services-list {
+  border-top: 1px solid var(--line);
+}
+.services-list .accordion-item {
+  border-bottom: 1px solid var(--line);
+}
+.services-list .accordion-trigger {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 48px;
+  padding: 14px 0;
+  font-size: 1.02rem;
+  font-weight: 600;
+  line-height: 1.45;
+}
+.services-list .faq-number {
+  min-width: 22px;
   color: var(--brand-forest);
+  font-size: 0.8rem;
+  font-weight: 500;
+}
+.services-list .accordion-trigger > svg {
+  margin-left: auto;
+  color: var(--brand-forest);
+}
+.services-list .accordion-item[data-open="true"] .accordion-title {
+  color: var(--brand-canopy);
+}
+.services-list .accordion-panel p {
+  max-width: 62ch;
+  padding: 0 36px 18px 36px;
+  color: var(--muted);
+  font-size: 1rem;
+  line-height: 1.65;
 }
 .services-detail-bottom {
   display: flex;
@@ -389,10 +414,6 @@
     grid-template-columns: minmax(0, 0.6fr) minmax(0, 1.4fr);
     gap: 28px;
   }
-  .services-detail-columns {
-    grid-template-columns: 1fr;
-    gap: 24px;
-  }
   .services-detail-visual {
     padding: 18px;
   }
@@ -484,9 +505,12 @@
   .services-detail h2 {
     font-size: 1.9rem;
   }
-  .services-detail-columns,
+  .services-detail-for,
   .services-detail-bottom {
     margin-top: 24px;
+  }
+  .services-list .accordion-panel p {
+    padding: 0 0 16px 36px;
   }
   .detail-contact {
     grid-template-columns: 1fr;
@@ -533,13 +557,7 @@
   }
 }
 html:is([data-a11y-text-size="150"], [data-a11y-text-size="200"])
-  :is(
-    .detail-page-intro,
-    .services-detail,
-    .services-detail-columns,
-    .detail-contact,
-    .people-approach
-  ) {
+  :is(.detail-page-intro, .services-detail, .detail-contact, .people-approach) {
   grid-template-columns: 1fr;
 }
 html:is([data-a11y-text-size="150"], [data-a11y-text-size="200"])

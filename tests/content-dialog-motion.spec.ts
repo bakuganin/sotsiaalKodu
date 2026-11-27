@@ -1,8 +1,8 @@
 import { expect, test, type Page } from "./fixtures";
 
 const detail = (page: Page) => page.locator("dialog.content-dialog");
-const homeHelpCard = '.service-card[href="#/services/home-help"]';
-const support = '.service-card[href="#/services/support-person"]';
+const healthCard = '.service-card[href="#/services/health-services"]';
+const workCard = '.service-card[href="#/services/work-rehabilitation"]';
 
 async function visit(page: Page) {
   await page.goto("/?loader=0");
@@ -55,7 +55,7 @@ test("service details animate on desktop and mobile, retaining content and the s
   for (const width of [1440, 320]) {
     await page.setViewportSize({ width, height: 1000 });
     await visit(page);
-    const selector = homeHelpCard;
+    const selector = healthCard;
     const trigger = page.locator(selector);
     await trigger.scrollIntoViewIfNeeded();
     await trigger.focus();
@@ -81,7 +81,7 @@ test("service details animate on desktop and mobile, retaining content and the s
       expect(
         intermediate.every(
           ({ title, introduction }) =>
-            title === "Помощь на дому" && !!introduction,
+            title === "Услуги здравоохранения" && !!introduction,
         ),
       ).toBe(true);
       const last = frames.at(-1)!;
@@ -109,8 +109,8 @@ test("Escape and backdrop clicks use the same exit transition and preserve the d
   await visit(page);
 
   for (const [selector, action] of [
-    [homeHelpCard, "escape"],
-    ['.service-card[href="#/services/counselling"]', "backdrop"],
+    [healthCard, "escape"],
+    ['.service-card[href="#/services/social-rehabilitation"]', "backdrop"],
   ] as const) {
     const trigger = page.locator(selector);
     await trigger.click();
@@ -163,7 +163,7 @@ test("both reduced-motion settings remove service entrance motion and the delaye
       "data-site-ready",
       "true",
     );
-    await page.locator(homeHelpCard).click();
+    await page.locator(healthCard).click();
     await expect(detail(page)).toBeVisible();
     const state = await detail(page).evaluate(async (element) => {
       const dialog = element as HTMLDialogElement;
@@ -181,7 +181,7 @@ test("both reduced-motion settings remove service entrance motion and the delaye
       };
     });
     expect(state).toEqual({ animations: 0, open: false, locked: false });
-    await expect(page.locator(homeHelpCard)).toBeFocused();
+    await expect(page.locator(healthCard)).toBeFocused();
   }
 });
 
@@ -191,17 +191,17 @@ test("service-to-booking handoff keeps the selected service and releases scrolli
   await page.emulateMedia({ reducedMotion: "no-preference" });
   await page.setViewportSize({ width: 390, height: 844 });
   await visit(page);
-  await page.locator(support).click();
+  await page.locator(workCard).click();
   await expect(detail(page)).toHaveCSS("opacity", "1");
   await detail(page)
-    .getByRole("button", { name: "Записаться на встречу", exact: true })
+    .getByRole("button", { name: "Записаться на приём", exact: true })
     .click();
   const booking = page.locator("dialog.booking-dialog");
   await expect(detail(page)).not.toBeVisible();
   await expect(booking).toHaveCSS("opacity", "1");
   await expect(
     booking.getByRole("radio", {
-      name: "Услуги опорного лица",
+      name: "Трудовая реабилитация",
       exact: true,
     }),
   ).toBeChecked();
@@ -218,7 +218,7 @@ test("service-to-booking handoff keeps the selected service and releases scrolli
   expect(await page.evaluate(() => document.body.style.overflow)).not.toBe(
     "hidden",
   );
-  await expect(page.locator(support)).toBeFocused();
+  await expect(page.locator(workCard)).toBeFocused();
 });
 
 test("a new service route during exit cancels the pending close and displays the new content", async ({
@@ -226,7 +226,7 @@ test("a new service route during exit cancels the pending close and displays the
 }) => {
   await page.emulateMedia({ reducedMotion: "no-preference" });
   await visit(page);
-  await page.locator(homeHelpCard).click();
+  await page.locator(healthCard).click();
   await expect(detail(page)).toHaveCSS("opacity", "1");
   const state = await page.evaluate(async () => {
     const dialog =
@@ -234,7 +234,7 @@ test("a new service route during exit cancels the pending close and displays the
     dialog.querySelector<HTMLButtonElement>(".dialog-close")!.click();
     await new Promise((resolve) => setTimeout(resolve, 80));
     const duringExit = dialog.open && dialog.dataset.visible === "false";
-    location.hash = "#/services/courses";
+    location.hash = "#/services/paid-services";
     // Wait past the original close deadline to catch stale timers/listeners.
     await new Promise((resolve) => setTimeout(resolve, 700));
     return {
@@ -250,7 +250,7 @@ test("a new service route during exit cancels the pending close and displays the
     modal: true,
     locked: true,
     opacity: 1,
-    title: "Инфодни и курсы",
+    title: "Платные услуги",
   });
   await page.keyboard.press("Escape");
   await expect(detail(page)).not.toBeVisible();

@@ -7,9 +7,9 @@
     "Lähemalt",
     "Learn more"
   ],
-  "Записаться на встречу": [
-    "Lepi kokku kohtumine",
-    "Arrange a meeting"
+  "Записаться на приём": [
+    "Broneeri aeg",
+    "Book an appointment"
   ],
   "Все услуги": [
     "Kõik teenused",
@@ -146,22 +146,6 @@
   "Разная помощь.\nОдна цель —\nваше благополучие.": [
     "Erinev abi\nÜks eesmärk\nteie heaolu",
     "Different kinds of help\nOne goal\nyour wellbeing"
-  ],
-  "Диалог": [
-    "Vestlus",
-    "Conversation"
-  ],
-  "Сопровождение": [
-    "Juhendamine",
-    "Guidance"
-  ],
-  "Обучение": [
-    "Õppimine",
-    "Learning"
-  ],
-  "Забота дома": [
-    "Hool kodus",
-    "Care at home"
   ],
   "От первого разговора —": [
     "Esimesest vestlusest",
@@ -407,149 +391,265 @@
     "Teenusest lähemalt",
     "About this service"
   ],
-  "РАЗОБРАТЬСЯ ВМЕСТЕ": [
-    "LEIAME KOOS SELGUSE",
-    "FINDING CLARITY TOGETHER"
+  "Реабилитация": [
+    "Rehabilitatsioon",
+    "Rehabilitation"
   ],
-  "Консультирование\nи менторство": [
-    "Nõustamine\nja mentorlus",
-    "Counselling\nand mentoring"
+  "Работа и учёба": [
+    "Töö ja õpe",
+    "Work and study"
   ],
-  "Консультирование и менторство": [
-    "Nõustamine ja mentorlus",
-    "Counselling and mentoring"
+  "Без направления": [
+    "Ilma suunamiseta",
+    "No referral"
   ],
-  "Когда непросто найти решение — поможем увидеть возможности и сделать следующий шаг.": [
-    "Kui lahendust on raske leida, aitame näha võimalusi ja astuda järgmise sammu.",
-    "When finding a solution is difficult, we help you see the options and take the next step."
+  "По направлению": [
+    "Saatekirjaga",
+    "With referral"
   ],
-  "Для взрослых, пожилых людей и семей, столкнувшихся с трудной жизненной ситуацией.": [
-    "Täiskasvanutele, eakatele ja peredele, kes on sattunud keerulisse elusituatsiooni.",
-    "For adults, older people and families facing a difficult life situation."
+  "ДЛЯ ПОВСЕДНЕВНОЙ ЖИЗНИ": [
+    "IGAPÄEVAELU TOEKS",
+    "FOR EVERYDAY LIFE"
   ],
-  "Внимательно обсудим вашу ситуацию и то, с чем сейчас сложнее всего справляться. Поможем определить приоритеты, разобраться в доступной поддержке и наметить посильные действия.": [
-    "Räägime rahulikult teie olukorrast ja sellest, millega on praegu kõige raskem toime tulla. Aitame seada prioriteete, leida infot olemasoleva toe kohta ja kavandada jõukohaseid samme.",
-    "We take time to discuss your situation and what feels hardest to manage right now. We help you set priorities, understand the support available and plan manageable steps."
+  "Социальная\nреабилитация": [
+    "Sotsiaalne\nrehabilitatsioon",
+    "Social\nrehabilitation"
   ],
-  "Обсуждение ситуации и ваших потребностей": [
-    "Teie olukorra ja vajaduste arutamine",
-    "Discussing your situation and needs"
+  "Социальная реабилитация": [
+    "Sotsiaalne rehabilitatsioon",
+    "Social rehabilitation"
   ],
-  "Помощь в поиске подходящей социальной поддержки": [
-    "Abi sobiva sotsiaalse toe leidmisel",
-    "Help finding suitable social support"
+  "Помогаем людям с инвалидностью или сниженной трудоспособностью увереннее справляться с повседневной жизнью.": [
+    "Aitame puudega või vähenenud töövõimega inimestel igapäevaeluga kindlamalt toime tulla.",
+    "We help people with a disability or reduced work ability manage everyday life with more confidence."
   ],
-  "Постановка целей и сопровождение первых шагов": [
-    "Eesmärkide seadmine ja tugi esimestel sammudel",
-    "Setting goals and support with the first steps"
+  "Для людей с инвалидностью или сниженной трудоспособностью, а также для их семей.": [
+    "Puudega või vähenenud töövõimega inimestele ja nende peredele.",
+    "For people with a disability or reduced work ability and their families."
   ],
-  "ОПОРА В ПОВСЕДНЕВНОМ": [
-    "TUGI IGAPÄEVAELUS",
-    "SUPPORT IN EVERYDAY LIFE"
+  "Социальная реабилитация помогает человеку и его семье научиться жить с особыми потребностями, связанными со здоровьем, и сохранять самостоятельность. Услугу финансирует Департамент социального страхования (Sotsiaalkindlustusamet). Подайте в департамент заявление, и если оценка покажет, что услуга нужна, департамент направит вас на неё.": [
+    "Sotsiaalne rehabilitatsioon aitab inimesel ja tema perel õppida elama terviseseisundist tulenevate erivajadustega ning säilitada iseseisvust. Teenust rahastab Sotsiaalkindlustusamet. Esitage ametile taotlus ja kui hindamine näitab, et teenust on vaja, suunab amet teid teenusele.",
+    "Social rehabilitation helps people and their families learn to live with health-related special needs and stay independent. The service is funded by the Social Insurance Board (Sotsiaalkindlustusamet). Apply to the Board, and if the assessment shows that you need the service, the Board will refer you to it."
   ],
-  "Услуги\nопорного лица": [
-    "Tugiisiku\nteenus",
-    "Support person\nservice"
+  "Услуги физиотерапевта": [
+    "Füsioterapeudi teenus",
+    "Physiotherapist"
   ],
-  "Услуги опорного лица": [
-    "Tugiisiku teenus",
-    "Support person service"
+  "Физиотерапевт оценивает, как вы двигаетесь, и вместе с вами составляет план упражнений. Цель: уменьшить боль, укрепить тело и увереннее передвигаться дома, на улице и на работе.": [
+    "Füsioterapeut hindab, kuidas te liigute, ja koostab koos teiega harjutuste kava. Eesmärk on vähendada valu, tugevdada keha ja liikuda kindlamalt nii kodus, väljas kui ka tööl.",
+    "A physiotherapist assesses how you move and works out an exercise plan with you. The aim is to reduce pain, build strength and move more confidently at home, outdoors and at work."
   ],
-  "Индивидуальное сопровождение детей и взрослых на пути к большей самостоятельности.": [
-    "Individuaalne tugi lastele ja täiskasvanutele suurema iseseisvuse saavutamiseks.",
-    "Individual support for children and adults on the path to greater independence."
+  "Услуги эрготерапевта": [
+    "Tegevusterapeudi teenus",
+    "Occupational therapist"
   ],
-  "Для детей и взрослых с особыми потребностями, а также их близких.": [
-    "Erivajadustega lastele ja täiskasvanutele ning nende lähedastele.",
-    "For children and adults with additional needs, and their loved ones."
+  "Эрготерапевт помогает справляться с повседневными делами: уходом за собой, домашними делами, учёбой или работой. При необходимости подбирает вспомогательные средства и советует, как приспособить дом или рабочее место.": [
+    "Tegevusterapeut aitab toime tulla igapäevaste tegevustega: enese eest hoolitsemise, kodutööde, õppimise või tööga. Vajadusel soovitab ta abivahendeid ja nõustab, kuidas kodu või töökohta kohandada.",
+    "An occupational therapist helps you manage everyday activities such as self-care, housework, studies or work. If needed, they suggest assistive devices and advise on adapting your home or workplace."
   ],
-  "Опорное лицо помогает осваивать повседневные навыки, увереннее общаться и участвовать в жизни общества. Задачи и формат сопровождения обсуждаются индивидуально. Возможность психологической и терапевтической поддержки уточняется отдельно с учётом доступных специалистов.": [
-    "Tugiisik aitab arendada igapäevaoskusi, suhelda kindlamalt ja osaleda ühiskonnaelus. Toe eesmärgid ja vorm lepitakse kokku individuaalselt. Psühholoogilise ja terapeutilise toe võimalusi täpsustatakse eraldi, arvestades spetsialistide kättesaadavust.",
-    "A support person helps develop everyday skills, build confidence in communication and take part in community life. The aims and format are agreed individually. Psychological and therapeutic support options are discussed separately, depending on specialist availability."
+  "Услуги социального работника": [
+    "Sotsiaaltöötaja teenus",
+    "Social worker"
   ],
-  "Развитие самостоятельности и навыков общения": [
-    "Iseseisvuse ja suhtlemisoskuste arendamine",
-    "Developing independence and communication skills"
+  "Социальный работник помогает разобраться в вашей ситуации, правах и доступной поддержке. Вместе составляем план, связываемся с нужными учреждениями и поддерживаем вас на первых шагах.": [
+    "Sotsiaaltöötaja aitab mõista teie olukorda, õigusi ja võimalikku tuge. Koos koostame plaani, võtame ühendust vajalike asutustega ja toetame teid esimestel sammudel.",
+    "A social worker helps you understand your situation, your rights and the support available. Together we make a plan, contact the right institutions and support you through the first steps."
   ],
-  "Поддержка в повседневных ситуациях": [
-    "Tugi igapäevastes olukordades",
-    "Support in everyday situations"
+  "Услуги специального педагога": [
+    "Eripedagoogi teenus",
+    "Special education teacher"
   ],
-  "Помощь в подготовке к учёбе и трудовой жизни": [
-    "Abi õppimiseks ja tööeluks valmistumisel",
-    "Help preparing for education and working life"
+  "Специальный педагог развивает навыки обучения, внимания и памяти с учётом особенностей человека. Он помогает детям и взрослым в учёбе и советует близким, как поддерживать занятия дома.": [
+    "Eripedagoog arendab õppimis-, tähelepanu- ja mäluoskusi, arvestades inimese eripära. Ta toetab lapsi ja täiskasvanuid õppimisel ning nõustab lähedasi, kuidas harjutamist kodus toetada.",
+    "A special education teacher develops learning, attention and memory skills, taking each person's needs into account. They support children and adults with learning and advise family members on practising at home."
   ],
-  "УЧИТЬСЯ И БЫТЬ ВМЕСТЕ": [
-    "ÕPIME JA OLEME KOOS",
-    "LEARNING AND CONNECTING"
+  "Услуги логопеда": [
+    "Logopeedi teenus",
+    "Speech and language therapist"
   ],
-  "Инфодни\nи курсы": [
-    "Infopäevad\nja koolitused",
-    "Information days\nand courses"
+  "Логопед помогает при трудностях речи, понимания, чтения и письма, а также при проблемах с глотанием. Занятия подбираются по возрасту и потребностям, а близкие получают советы для упражнений дома.": [
+    "Logopeed aitab kõne, keele mõistmise, lugemise ja kirjutamise raskuste ning neelamisprobleemide korral. Tegevused valitakse vanuse ja vajaduste järgi ning lähedased saavad nõu, kuidas kodus harjutada.",
+    "A speech and language therapist helps with difficulties in speech, understanding, reading and writing, as well as with swallowing. Sessions are tailored to age and needs, and family members get advice on practising at home."
+  ],
+  "Услуги творческого терапевта": [
+    "Loovterapeudi teenus",
+    "Creative arts therapist"
+  ],
+  "Творческий терапевт использует музыку, рисование, движение или драму, чтобы помочь выразить чувства и снизить напряжение. Специальные навыки для занятий не нужны.": [
+    "Loovterapeut kasutab muusikat, kunsti, liikumist või draamat, et aidata tundeid väljendada ja pingeid maandada. Osalemiseks ei ole vaja eelnevaid oskusi.",
+    "A creative arts therapist uses music, art, movement or drama to help express feelings and ease tension. No special skills are needed to take part."
+  ],
+  "Услуги психолога": [
+    "Psühholoogi teenus",
+    "Psychologist"
+  ],
+  "Психолог помогает справиться со стрессом, тревогой и эмоциональными трудностями, связанными со здоровьем или жизненными переменами. Вместе ищем способы чувствовать себя увереннее.": [
+    "Psühholoog aitab toime tulla stressi, ärevuse ja emotsionaalsete raskustega, mis on seotud tervise või elumuutustega. Koos otsime viise, kuidas end kindlamalt tunda.",
+    "A psychologist helps you cope with stress, anxiety and emotional difficulties related to health or life changes. Together we look for ways to feel more confident."
+  ],
+  "Услуги консультанта по опыту": [
+    "Kogemusnõustaja teenus",
+    "Peer counsellor"
+  ],
+  "Консультант по опыту сам прошёл через похожую ситуацию. Он рассказывает, что помогло ему, поддерживает и помогает поверить в свои силы.": [
+    "Kogemusnõustaja on ise sarnase olukorra läbi elanud. Ta räägib, mis teda ennast aitas, pakub tuge ja aitab teil endasse uskuda.",
+    "A peer counsellor has been through a similar situation themselves. They share what helped them, offer support and help you believe in yourself."
+  ],
+  "Услуги врача": [
+    "Arsti teenus",
+    "Doctor"
+  ],
+  "Врач оценивает состояние здоровья и вместе с командой определяет цели реабилитации. При необходимости даёт рекомендации по лечению и дальнейшим шагам.": [
+    "Arst hindab terviseseisundit ja seab koos meeskonnaga rehabilitatsiooni eesmärgid. Vajadusel annab ta soovitusi ravi ja edasiste sammude kohta.",
+    "A doctor assesses your health and sets rehabilitation goals together with the team. If needed, they give recommendations on treatment and next steps."
+  ],
+  "ДЛЯ УЧЁБЫ И РАБОТЫ": [
+    "ÕPPIMISE JA TÖÖ TOEKS",
+    "FOR STUDY AND WORK"
+  ],
+  "Трудовая\nреабилитация": [
+    "Tööalane\nrehabilitatsioon",
+    "Vocational\nrehabilitation"
+  ],
+  "Трудовая реабилитация": [
+    "Tööalane rehabilitatsioon",
+    "Vocational rehabilitation"
+  ],
+  "Помогаем подготовиться к работе или учёбе и сохранить работу, когда мешает здоровье.": [
+    "Aitame valmistuda tööks või õpinguteks ja töökohta hoida, kui tervis seab piiranguid.",
+    "We help you prepare for work or studies and keep your job when your health gets in the way."
+  ],
+  "Для людей с инвалидностью или частичной трудоспособностью, а также для работников на длительном больничном.": [
+    "Puudega või osalise töövõimega inimestele ning pikaajalisel haiguslehel olevatele töötajatele.",
+    "For people with a disability or partial work ability and for employees on long-term sick leave."
+  ],
+  "Трудовая реабилитация нужна тем, кому здоровье мешает учиться или работать. Вместе ищем причины, которые мешают работе или учёбе, тренируем нужные навыки и подсказываем, какие задачи и условия труда вам подойдут. Цель: начать работать или продолжить работу. Услугу организует Эстонская касса по безработице (Töötukassa).": [
+    "Tööalane rehabilitatsioon on mõeldud neile, kelle tervis teeb õppimise või töötamise keeruliseks. Koos otsime põhjused, mis tööd või õpinguid takistavad, harjutame vajalikke oskusi ja soovitame, millised ülesanded ja töötingimused teile sobivad. Eesmärk on, et saaksite tööle asuda või tööd jätkata. Teenust korraldab Eesti Töötukassa.",
+    "Vocational rehabilitation is for people whose health makes studying or working difficult. Together we find out what stands in the way, practise the skills you need and suggest which tasks and working conditions suit you. The aim is to help you start work or keep working. The service is organised by the Estonian Unemployment Insurance Fund (Töötukassa)."
+  ],
+  "БЕЗ НАПРАВЛЕНИЯ": [
+    "ILMA SUUNAMISETA",
+    "NO REFERRAL NEEDED"
+  ],
+  "Платные\nуслуги": [
+    "Tasulised\nteenused",
+    "Paid\nservices"
+  ],
+  "Платные услуги": [
+    "Tasulised teenused",
+    "Paid services"
+  ],
+  "Консультации и занятия со специалистами без направления, в удобное для вас время.": [
+    "Spetsialistide nõustamised ja tunnid ilma suunamiseta, teile sobival ajal.",
+    "Consultations and sessions with specialists without a referral, at a time that suits you."
+  ],
+  "Для детей, взрослых и семей, которым нужна помощь специалиста без направления.": [
+    "Lastele, täiskasvanutele ja peredele, kes vajavad spetsialisti abi ilma suunamiseta.",
+    "For children, adults and families who need a specialist's help without a referral."
+  ],
+  "Если у вас нет направления или вы не хотите ждать, услугами наших специалистов можно воспользоваться за плату. Цели, количество и формат встреч согласуем на первой консультации.": [
+    "Kui teil ei ole suunamist või te ei soovi oodata, saate meie spetsialistide teenuseid kasutada tasu eest. Kohtumiste eesmärgid, arvu ja vormi lepime kokku esimesel konsultatsioonil.",
+    "If you have no referral or do not want to wait, you can use our specialists' services for a fee. We agree on the goals, number and format of sessions at the first consultation."
+  ],
+  "Физиотерапия": [
+    "Füsioteraapia",
+    "Physiotherapy"
+  ],
+  "Индивидуальные занятия с физиотерапевтом: оценка движения, упражнения и рекомендации для дома.": [
+    "Individuaalsed tunnid füsioterapeudiga: liikumise hindamine, harjutused ja soovitused koduseks harjutamiseks.",
+    "One-to-one sessions with a physiotherapist: movement assessment, exercises and advice for practising at home."
+  ],
+  "Консультация психолога": [
+    "Psühholoogi nõustamine",
+    "Psychologist consultation"
+  ],
+  "Индивидуальная встреча с психологом при стрессе, тревоге, трудностях в отношениях или в период перемен.": [
+    "Individuaalne kohtumine psühholoogiga stressi, ärevuse, suhteraskuste või muutuste ajal.",
+    "A one-to-one meeting with a psychologist for stress, anxiety, relationship difficulties or times of change."
+  ],
+  "Занятия с логопедом": [
+    "Logopeedi tunnid",
+    "Speech and language therapy sessions"
+  ],
+  "Развитие речи, понимания, чтения и письма для детей и взрослых.": [
+    "Kõne, keele mõistmise, lugemise ja kirjutamise arendamine lastele ja täiskasvanutele.",
+    "Developing speech, understanding, reading and writing for children and adults."
+  ],
+  "Занятия со специальным педагогом": [
+    "Eripedagoogi tunnid",
+    "Special education sessions"
+  ],
+  "Поддержка в учёбе, развитие внимания, памяти и навыков самостоятельности.": [
+    "Õppimise toetamine ning tähelepanu, mälu ja iseseisvusoskuste arendamine.",
+    "Learning support and developing attention, memory and independence skills."
+  ],
+  "Консультация социального работника": [
+    "Sotsiaaltöötaja nõustamine",
+    "Social worker consultation"
+  ],
+  "Помощь разобраться в правах, пособиях и доступной социальной поддержке.": [
+    "Abi õiguste, toetuste ja võimaliku sotsiaalse toe mõistmisel.",
+    "Help understanding your rights, benefits and the social support available."
+  ],
+  "Встреча с консультантом по опыту": [
+    "Kogemusnõustamine",
+    "Peer counselling"
+  ],
+  "Разговор с человеком, который сам прошёл через похожую ситуацию.": [
+    "Vestlus inimesega, kes on ise sarnase olukorra läbi elanud.",
+    "A conversation with someone who has been through a similar situation."
+  ],
+  "ПО НАПРАВЛЕНИЮ ВРАЧА": [
+    "SAATEKIRJAGA",
+    "WITH A REFERRAL"
+  ],
+  "Услуги\nздравоохранения": [
+    "Tervishoiuteenused",
+    "Healthcare\nservices"
+  ],
+  "Услуги здравоохранения": [
+    "Tervishoiuteenused",
+    "Healthcare services"
+  ],
+  "Физиотерапия, логопедия и помощь психолога по направлению семейного врача.": [
+    "Füsioteraapia, logopeedia ja psühholoogi abi perearsti saatekirjaga.",
+    "Physiotherapy, speech and language therapy and psychological help with a referral from your family doctor."
+  ],
+  "Для застрахованных людей с направлением семейного или лечащего врача.": [
+    "Ravikindlustatud inimestele, kellel on perearsti või raviarsti saatekiri.",
+    "For insured people with a referral from their family doctor or attending physician."
+  ],
+  "Расходы застрахованного человека на лечение покрывает Касса здоровья (Tervisekassa), если специалист работает с ней по договору. Чтобы попасть к физиотерапевту, логопеду или клиническому психологу, возьмите направление у семейного или лечащего врача. При записи уточним, можно ли получить услугу с финансированием Кассы здоровья.": [
+    "Ravikindlustatud inimese ravikulud hüvitab Tervisekassa, kui spetsialistil on Tervisekassaga leping. Füsioterapeudi, logopeedi või kliinilise psühholoogi vastuvõtule saamiseks küsige saatekirja perearstilt või raviarstilt. Broneerimisel täpsustame, kas teenust saab Tervisekassa rahastusel.",
+    "The Health Insurance Fund (Tervisekassa) covers treatment costs for insured people if the specialist has a contract with it. To see a physiotherapist, speech and language therapist or clinical psychologist, ask your family doctor or attending physician for a referral. When you book, we will check whether the service can be funded by the Health Insurance Fund."
+  ],
+  "Физиотерапия по направлению": [
+    "Füsioteraapia saatekirjaga",
+    "Physiotherapy with a referral"
+  ],
+  "Помогает восстановить движение и уменьшить боль после травмы или операции, а также при хронических проблемах. Для записи нужны направление и личный код.": [
+    "Aitab taastada liikumist ja vähendada valu pärast vigastust või operatsiooni ning krooniliste vaevuste korral. Broneerimiseks on vaja saatekirja ja isikukoodi.",
+    "Helps restore movement and reduce pain after an injury or surgery and with chronic conditions. To book, you need a referral and your personal identification code."
+  ],
+  "Логопедия по направлению": [
+    "Logopeedia saatekirjaga",
+    "Speech and language therapy with a referral"
+  ],
+  "Помощь детям и взрослым при нарушениях речи, языка и глотания. Для записи нужны направление и личный код.": [
+    "Abi lastele ja täiskasvanutele kõne-, keele- ja neelamishäirete korral. Broneerimiseks on vaja saatekirja ja isikukoodi.",
+    "Help for children and adults with speech, language and swallowing disorders. To book, you need a referral and your personal identification code."
+  ],
+  "Приём психолога по направлению": [
+    "Psühholoogi vastuvõtt saatekirjaga",
+    "Psychologist with a referral"
+  ],
+  "Оценка и психологическая помощь при тревоге, депрессии и других трудностях психического здоровья. Для записи нужны направление и личный код.": [
+    "Hindamine ja psühholoogiline abi ärevuse, depressiooni ja teiste vaimse tervise raskuste korral. Broneerimiseks on vaja saatekirja ja isikukoodi.",
+    "Assessment and psychological help for anxiety, depression and other mental health difficulties. To book, you need a referral and your personal identification code."
   ],
   "Инфодни и курсы": [
     "Infopäevad ja koolitused",
     "Information days and courses"
-  ],
-  "Полезные знания, новые знакомства и пространство, где можно поделиться опытом.": [
-    "Kasulikud teadmised, uued tutvused ja koht, kus kogemusi jagada.",
-    "Useful knowledge, new connections and a space to share experience."
-  ],
-  "Для родителей, бабушек и дедушек, а также семей, воспитывающих детей с особыми потребностями.": [
-    "Vanematele, vanavanematele ning peredele, kus kasvavad erivajadustega lapsed.",
-    "For parents, grandparents and families raising children with additional needs."
-  ],
-  "Обучающие встречи посвящены семье, заботе о близких и повседневной поддержке. Можно задать вопросы и познакомиться с людьми, которым близок ваш опыт.": [
-    "Õppekohtumistel räägime perest, lähedaste eest hoolitsemisest ja igapäevasest toest. Saate küsida küsimusi ja tutvuda inimestega, kellel on sarnaseid kogemusi.",
-    "Our learning sessions focus on family, caring for loved ones and everyday support. You can ask questions and meet people with experiences similar to yours."
-  ],
-  "Тематические информационные встречи": [
-    "Temaatilised infokohtumised",
-    "Themed information sessions"
-  ],
-  "Обучающие проекты для семей": [
-    "Peredele mõeldud õppeprojektid",
-    "Learning projects for families"
-  ],
-  "Обмен опытом и общение": [
-    "Kogemuste jagamine ja suhtlemine",
-    "Sharing experience and connecting"
-  ],
-  "КОМФОРТ В ПРИВЫЧНОМ": [
-    "HEAOLU TUTTAVAS KESKKONNAS",
-    "COMFORT IN FAMILIAR SURROUNDINGS"
-  ],
-  "Помощь\nна дому": [
-    "Abi\nkodus",
-    "Help\nat home"
-  ],
-  "Помощь на дому": [
-    "Abi kodus",
-    "Help at home"
-  ],
-  "Поддержка в бытовых вопросах, чтобы дома было спокойнее, удобнее и легче.": [
-    "Abi kodustes toimetustes, et kodus oleks rahulikum, mugavam ja kergem.",
-    "Support with everyday tasks to make life at home calmer, more comfortable and easier."
-  ],
-  "Для людей, которым трудно самостоятельно справляться с домашними делами, и их близких.": [
-    "Inimestele, kellel on raske iseseisvalt koduste toimetustega hakkama saada, ning nende lähedastele.",
-    "For people who find it difficult to manage household tasks independently, and their loved ones."
-  ],
-  "Поможем обсудить бытовые трудности и подобрать подходящую организацию повседневной жизни. Конкретные задачи, возможность выезда и территорию обслуживания уточним при обращении.": [
-    "Arutame koos igapäevaseid raskusi ja leiame sobiva viisi igapäevaelu korraldamiseks. Konkreetsed ülesanded, kodukülastuse võimalus ja teeninduspiirkond täpsustatakse ühendust võttes.",
-    "We discuss everyday difficulties and help find a suitable way to organise daily life. Specific tasks, home visit availability and the service area are clarified when you contact us."
-  ],
-  "Обсуждение потребностей в бытовой помощи": [
-    "Koduse abi vajaduste arutamine",
-    "Discussing your needs for help at home"
-  ],
-  "Консультирование по организации повседневной жизни": [
-    "Nõustamine igapäevaelu korraldamisel",
-    "Advice on organising everyday life"
-  ],
-  "Содействие в поиске подходящих решений": [
-    "Abi sobivate lahenduste leidmisel",
-    "Help finding suitable solutions"
   ],
   "Кому подойдёт": [
     "Kellele see sobib",
@@ -779,7 +879,7 @@
     "Juhatuse liige ja sotsiaaltöötaja",
     "Board member and social worker"
   ],
-  "Светлана Горбачёва": [
+  "Светлана Горбачева": [
     "Svetlana Gorbatšova",
     "Svetlana Gorbatšova"
   ],
@@ -2135,17 +2235,17 @@
     "Osaühing (OÜ)",
     "Private limited company (OÜ)"
   ],
-  "Sotsiaal Kodu — социальное консультирование, поддержка семей, услуги опорного лица и помощь на дому. Рядом, когда нужна поддержка.": [
-    "Sotsiaal Kodu — sotsiaalnõustamine, perede toetamine, tugiisiku teenus ja abi kodus. Teie kõrval, kui vajate tuge.",
-    "Sotsiaal Kodu — social counselling, family support, support person services and help at home. Here when you need support."
+  "Sotsiaal Kodu: социальная и трудовая реабилитация, платные услуги специалистов и услуги здравоохранения. Рядом, когда нужна поддержка.": [
+    "Sotsiaal Kodu: sotsiaalne ja tööalane rehabilitatsioon, spetsialistide tasulised teenused ja tervishoiuteenused. Teie kõrval, kui vajate tuge.",
+    "Sotsiaal Kodu: social and vocational rehabilitation, paid specialist services and healthcare services. Here when you need support."
   ],
   "Услуги — Sotsiaal Kodu": [
     "Teenused — Sotsiaal Kodu",
     "Services — Sotsiaal Kodu"
   ],
-  "Направления помощи Sotsiaal Kodu: консультирование и менторство, услуги опорного лица, инфодни и курсы, помощь на дому. Найдите подходящую поддержку.": [
-    "Sotsiaal Kodu abivaldkonnad: nõustamine ja mentorlus, tugiisiku teenus, infopäevad ja koolitused, abi kodus. Leidke sobiv tugi.",
-    "Support from Sotsiaal Kodu: counselling and mentoring, support person services, information days and courses, and help at home. Find the right support."
+  "Услуги Sotsiaal Kodu: социальная реабилитация, трудовая реабилитация, платные услуги и услуги здравоохранения. Найдите подходящую поддержку.": [
+    "Sotsiaal Kodu teenused: sotsiaalne rehabilitatsioon, tööalane rehabilitatsioon, tasulised teenused ja tervishoiuteenused. Leidke sobiv tugi.",
+    "Sotsiaal Kodu services: social rehabilitation, vocational rehabilitation, paid services and healthcare services. Find the right support."
   ],
   "Команда — Sotsiaal Kodu": [
     "Meeskond — Sotsiaal Kodu",

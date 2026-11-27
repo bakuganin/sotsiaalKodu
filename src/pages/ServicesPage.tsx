@@ -1,7 +1,8 @@
 import { tr } from "../i18n";
-import { ArrowDown, ArrowRight, Check } from "lucide-react";
+import { ArrowDown, ArrowRight } from "lucide-react";
 import { getContent } from "../content";
 import { serviceArtwork } from "../brand/serviceArtwork";
+import { AnimatedAccordion } from "../accordion/AnimatedAccordion";
 import {
   PageBookingButton,
   PageBreadcrumb,
@@ -100,22 +101,15 @@ export default function ServicesPage({ onBook }: DetailPageProps) {
                 <p data-motion="copy" data-motion-delay="70">
                   {service.detail}
                 </p>
-                <div className="services-detail-columns" data-motion="line">
-                  <div>
-                    <h3>{t.details.forWhom}</h3>
-                    <p>{service.forWhom}</p>
-                  </div>
-                  <div>
-                    <h3>{t.details.includes}</h3>
-                    <ul>
-                      {service.includes.map((item) => (
-                        <li key={item}>
-                          <Check size={18} aria-hidden="true" />
-                          <span>{item}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
+                <div className="services-detail-for" data-motion="line">
+                  <h3>{t.details.forWhom}</h3>
+                  <p>{service.forWhom}</p>
+                </div>
+                <div className="services-detail-items">
+                  <p className="services-detail-items-label">
+                    {t.details.includes}
+                  </p>
+                  <AnimatedAccordion items={service.items} variant="services" />
                 </div>
                 <div className="services-detail-bottom" data-motion="copy">
                   <PageBookingButton onClick={() => onBook(service.id)} />

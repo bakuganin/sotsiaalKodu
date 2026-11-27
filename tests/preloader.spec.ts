@@ -297,7 +297,7 @@ test("a direct service URL opens its modal only after loading and still supports
   const release = await holdWindowLoad(page);
   const detail = page.locator(".content-dialog");
   try {
-    await page.goto("/?loader=1#/services/home-help", {
+    await page.goto("/?loader=1#/services/health-services", {
       waitUntil: "domcontentloaded",
     });
     await expect(detail).toBeAttached();
@@ -321,16 +321,22 @@ test("a direct service URL opens its modal only after loading and still supports
     await expect(detail).toBeVisible();
     await expect(detail).toHaveJSProperty("open", true);
     await expect(
-      detail.getByRole("heading", { name: "Помощь на дому", exact: true }),
+      detail.getByRole("heading", {
+        name: "Услуги здравоохранения",
+        exact: true,
+      }),
     ).toBeVisible();
     await detail
-      .getByRole("button", { name: "Записаться на встречу", exact: true })
+      .getByRole("button", { name: "Записаться на приём", exact: true })
       .click();
     await expect(detail).not.toBeVisible();
     const booking = page.locator(".booking-dialog");
     await expect(booking).toBeVisible();
     await expect(
-      booking.getByRole("radio", { name: "Помощь на дому", exact: true }),
+      booking.getByRole("radio", {
+        name: "Услуги здравоохранения",
+        exact: true,
+      }),
     ).toBeChecked();
     await page.keyboard.press("Escape");
     await expect(booking).not.toBeVisible();

@@ -4,7 +4,8 @@ import "./accordion.css";
 
 type AnimatedAccordionProps = {
   items: readonly { title: string; text: string }[];
-  variant: "process" | "faq";
+  // "services" lists the specialists inside a service block on /services/.
+  variant: "process" | "faq" | "services";
   defaultOpenIndex?: number;
 };
 
