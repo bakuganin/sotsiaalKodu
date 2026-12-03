@@ -7,6 +7,8 @@ const pages = [
   ["privacy", "Политика конфиденциальности"],
   ["cookies", "Cookies и данные браузера"],
   ["terms", "Условия использования"],
+  ["service-terms", "Условия оказания услуг"],
+  ["complaints", "Порядок рассмотрения жалоб"],
 ] as const;
 
 for (const [path, title] of pages) {
@@ -58,9 +60,9 @@ test("footer documents navigate as pages and old privacy bookmarks still work", 
     await expect(page.locator("dialog[open]")).toHaveCount(0);
   }
   await page.goBack();
-  await expect(page).toHaveURL(/\/cookies\/$/);
+  await expect(page).toHaveURL(/\/service-terms\/$/);
   await page.goForward();
-  await expect(page).toHaveURL(/\/terms\/$/);
+  await expect(page).toHaveURL(/\/complaints\/$/);
   await page.goto("/team/#/privacy");
   await expect(page).toHaveURL(/\/privacy\/$/);
   await expect(page.getByRole("heading", { level: 1 })).toHaveText(
@@ -70,6 +72,48 @@ test("footer documents navigate as pages and old privacy bookmarks still work", 
   await page.locator('main a[href="/privacy/#privacy-providers"]').click();
   await expect(page).toHaveURL(/\/privacy\/#privacy-providers$/);
   await expect(page.locator("#privacy-providers")).toBeInViewport();
+});
+
+// The two service documents were added on 03.12.2026, following the set of
+// documents Promelauks publishes; officials read them in Estonian.
+test.describe("service documents in Estonian", () => {
+  test.use({ siteLocale: "et" });
+  for (const [path, title] of [
+    ["service-terms", "Teenuse osutamise tingimused"],
+    ["complaints", "Kaebuste lahendamise kord"],
+  ] as const) {
+    test(`${path} is fully translated`, async ({ page }) => {
+      await page.goto(`/${path}/`);
+      await expect(page.getByRole("heading", { level: 1 })).toHaveText(title);
+      await expect(page.locator(".legal-content")).not.toContainText(
+        /[А-Яа-яЁё]/,
+      );
+      await expect(
+        page
+          .getByRole("navigation", { name: "Õiguslik teave" })
+          .getByRole("link", { name: title, exact: true }),
+      ).toHaveAttribute("href", `/${path}/`);
+    });
+  }
+});
+
+test("complaints procedure lists the authorities with working contacts", async ({
+  page,
+}) => {
+  await page.goto("/complaints/");
+  const authorities = page.locator("#complaints-institutions");
+  for (const email of [
+    "info@sotsiaalkindlustusamet.ee",
+    "info@tootukassa.ee",
+    "info@tervisekassa.ee",
+    "info@terviseamet.ee",
+  ])
+    await expect(
+      authorities.getByRole("link", { name: email }),
+    ).toHaveAttribute("href", `mailto:${email}`);
+  await expect(page.locator("#complaints-written")).toContainText(
+    "10 рабочих дней",
+  );
 });
 
 test("company details match the extract without exposing personal identification codes", async ({
@@ -107,7 +151,7 @@ test("browser storage disclosure matches the app and does not add tracking", asy
     "kodu-accessibility-v1",
   );
   await expect(page.locator(".legal-content")).toContainText(
-    "sotsiaal-development-notice-dismissed",
+    "sotsiaal-preloader-seen",
   );
   expect(await context.cookies()).toEqual([]);
   const storage = await page.evaluate(() => ({
@@ -121,7 +165,7 @@ test("browser storage disclosure matches the app and does not add tracking", asy
     "kodu-accessibility-v1",
     "sotsiaal-language",
   ]);
-  expect(storage.session).toEqual(["sotsiaal-development-notice-dismissed"]);
+  expect(storage.session).toEqual(["sotsiaal-preloader-seen"]);
   expect([...hosts]).toEqual(["127.0.0.1"]);
 });
 

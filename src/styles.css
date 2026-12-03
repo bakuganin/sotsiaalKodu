@@ -618,6 +618,123 @@ main:focus {
   width: 100%;
   height: auto;
 }
+/* "Meist": a factual block for the official review, without artwork. */
+.about-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+  gap: clamp(32px, 5vw, 72px);
+  align-items: center;
+  padding-block: 24px 20px;
+}
+.about-copy .eyebrow {
+  color: var(--brand-on-dark);
+}
+/* The glass rings from the earlier "Meist" design sit above the label. */
+.about-copy > .section-mark {
+  width: 88px;
+  height: 88px;
+  margin: 0 0 18px;
+}
+.about-copy h2 {
+  margin: 14px 0 0;
+  font-family: var(--heading);
+  font-size: clamp(2rem, 3.2vw, 2.9rem);
+  font-weight: 450;
+  line-height: 1.12;
+  letter-spacing: -0.03em;
+}
+.about-copy > p:not(.eyebrow) {
+  max-width: 46ch;
+  margin: 20px 0 0;
+  color: #babdb3;
+  font-size: 1rem;
+  line-height: 1.65;
+}
+.about-company {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 28px;
+  padding-bottom: 4px;
+  border-bottom: 1px solid rgb(255 255 255 / 0.3);
+  color: white;
+  font-weight: 600;
+  text-decoration: none;
+}
+.about-company:hover,
+.about-company:focus-visible {
+  border-bottom-color: currentColor;
+}
+.about-facts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.about-facts > li {
+  display: flex;
+}
+.about-fact {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  width: 100%;
+  padding: 24px;
+  border: 1px solid rgb(255 255 255 / 0.12);
+  border-radius: 24px;
+  background: rgb(255 255 255 / 0.05);
+  color: white;
+  font: inherit;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease;
+}
+.about-fact:hover,
+.about-fact:focus-visible {
+  border-color: rgb(255 255 255 / 0.28);
+  background: rgb(255 255 255 / 0.09);
+}
+.about-fact-icon {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin-bottom: 10px;
+  border-radius: 14px;
+  background: rgb(255 255 255 / 0.08);
+  color: var(--brand-on-dark);
+}
+.about-fact strong {
+  font-family: var(--heading);
+  font-size: 1.3rem;
+  font-weight: 450;
+  line-height: 1.25;
+  letter-spacing: -0.3px;
+}
+.about-fact > span:last-child {
+  color: #a2a69a;
+  font-size: 0.85rem;
+  line-height: 1.5;
+}
+@media (max-width: 900px) {
+  .about-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 540px) {
+  .about-facts {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .about-fact {
+    padding: 20px;
+  }
+}
 @media (min-width: 761px) {
   .intro-facts {
     align-items: start;
@@ -1182,7 +1299,8 @@ summary::-webkit-details-marker {
 }
 .contact-details {
   display: grid;
-  grid-template-columns: 1fr 1.1fr 1.2fr;
+  /* Phone, email, address and working hours side by side on wide screens. */
+  grid-template-columns: 1fr 1.1fr 1.2fr 0.9fr;
   gap: 40px;
   margin-top: 95px;
 }

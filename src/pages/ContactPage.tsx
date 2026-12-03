@@ -3,6 +3,7 @@ import {
   ArrowDown,
   ArrowUpRight,
   CalendarDays,
+  Clock,
   Mail,
   MapPin,
   Phone,
@@ -96,6 +97,15 @@ export default function ContactPage({ paused }: { paused: boolean }) {
                   "Свяжитесь с нами, чтобы обсудить удобное время и формат встречи.",
                 )}{" "}
                 {t.contact.visitNote}
+              </p>
+            </div>
+            <div id="contact-hours" className="contact-page-info">
+              <Clock size={25} aria-hidden="true" />
+              <h2>{tr("Часы работы")}</h2>
+              <p>
+                <strong>{tr(organization.hours)}</strong>
+                <br />
+                {tr("Приём по предварительной записи")}
               </p>
             </div>
             <div id="contact-address" className="contact-page-info">

@@ -259,24 +259,6 @@ test("language still switches when browser storage is unavailable", async ({
   await expect(page.locator("h1")).toHaveText("Мы на связи");
 });
 
-test.describe("first visit", () => {
-  test.use({ developmentNotice: "first-visit" });
-  test("the introductory notice also offers all three languages", async ({
-    page,
-  }) => {
-    await page.setViewportSize({ width: 320, height: 844 });
-    await page.goto("/");
-    const notice = page.locator("dialog.development-notice");
-    await expect(notice).toHaveAccessibleName("Veebileht on arendamisel");
-    await choose(page, "Русский", notice.locator(".language-switcher"));
-    await expect(notice).toHaveAccessibleName("Сайт ещё в разработке");
-    await notice
-      .getByRole("button", { name: "Перейти на сайт", exact: true })
-      .click();
-    await expect(notice).not.toBeVisible();
-    await expect(page.locator("html")).toHaveAttribute("lang", "ru");
-  });
-});
 
 for (const [system, expected] of [
   ["ru-RU", "ru"],

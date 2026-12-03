@@ -14,6 +14,8 @@ ReactDOM.createRoot(document.getElementById("root")!).render(
   </React.StrictMode>,
 );
 
-window.dispatchEvent(
-  new CustomEvent("site:ready", { detail: { reason: "immediate" } }),
-);
+// While the inline loading screen is up, it announces readiness itself.
+if (document.documentElement.dataset.siteReady !== "false")
+  window.dispatchEvent(
+    new CustomEvent("site:ready", { detail: { reason: "immediate" } }),
+  );

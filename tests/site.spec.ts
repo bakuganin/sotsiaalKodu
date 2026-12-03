@@ -254,7 +254,7 @@ test("booking validates contacts and produces only a demo preview without submit
     "sotsiaal-language",
   ]);
   expect(storage.session).toEqual({
-    "sotsiaal-development-notice-dismissed": "1",
+    "sotsiaal-preloader-seen": "1",
   });
 
   await dialog.getByRole("button", { name: "Закрыть предпросмотр" }).click();

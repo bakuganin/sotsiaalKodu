@@ -5,10 +5,15 @@ import {
   ArrowDown,
   ArrowRight,
   ArrowUpRight,
+  Building2,
+  CalendarCheck,
   Check,
+  Clock,
+  HandHeart,
   House,
   Mail,
   Phone,
+  Users,
 } from "lucide-react";
 import { getContent, organization } from "./content";
 import type { Service } from "./content/ru";
@@ -16,14 +21,10 @@ import BookingDialog from "./booking/BookingDialog";
 import ContentDialog, {
   type ContentDialogHandle,
 } from "./dialog/ContentDialog";
-import DevelopmentNotice, {
-  shouldShowDevelopmentNotice,
-} from "./development/DevelopmentNotice";
 import MeetingsSection from "./meetings/MeetingsSection";
 import ProcessSection from "./process/ProcessSection";
 import SupportInvitation from "./contact/SupportInvitation";
 import PrinciplesScene from "./principles/PrinciplesScene";
-import IntroComposition from "./motion/IntroComposition";
 import useSiteMotion from "./motion/useSiteMotion";
 import useHeroMotion from "./motion/useHeroMotion";
 import useSmoothScroll from "./motion/useSmoothScroll";
@@ -40,6 +41,19 @@ import TeamPage from "./pages/TeamPage";
 import ContactPage from "./pages/ContactPage";
 import LegalPage, { legalPages } from "./pages/LegalPage";
 import pageMeta from "./content/page-meta.json";
+
+// Each "Meist" fact leads to the page that shows it in full.
+const aboutIcons = {
+  services: HandHeart,
+  team: Users,
+  hours: Clock,
+  booking: CalendarCheck,
+} as const;
+const aboutLinks: Record<string, string> = {
+  services: "/services/",
+  team: "/team/",
+  hours: "/contact/",
+};
 
 function Brand({ footer = false }: { footer?: boolean }) {
   return (
@@ -72,8 +86,11 @@ export default function App() {
   const siteRef = useRef<HTMLDivElement>(null);
   const heroRef = useRef<HTMLElement>(null);
   const contentDialog = useRef<ContentDialogHandle>(null);
-  const [developmentNoticeOpen, setDevelopmentNoticeOpen] = useState(
-    shouldShowDevelopmentNotice,
+  // While the inline loading screen (src/preloader) is up, entrances wait.
+  // They start with "site:reveal", as its curtain begins to open, so the
+  // blocks are never seen finished first and then animated again.
+  const [loaderActive, setLoaderActive] = useState(
+    () => document.documentElement.dataset.loaderState === "loading",
   );
   const [bookingOpen, setBookingOpen] = useState(false);
   const [bookingService, setBookingService] = useState<string>();
@@ -88,8 +105,19 @@ export default function App() {
   const service = t.services.find((item) => hash === `#/services/${item.id}`);
   const unknownPage = hash.startsWith("#/") && !service;
   const motionPaused = usePageMotionGate(
-    developmentNoticeOpen || bookingOpen || !!service || unknownPage,
+    loaderActive || bookingOpen || !!service || unknownPage,
   );
+  useEffect(() => {
+    if (!loaderActive) return;
+    const reveal = () => setLoaderActive(false);
+    if (document.documentElement.dataset.loaderState !== "loading") reveal();
+    window.addEventListener("site:reveal", reveal, { once: true });
+    window.addEventListener("site:ready", reveal, { once: true });
+    return () => {
+      window.removeEventListener("site:reveal", reveal);
+      window.removeEventListener("site:ready", reveal);
+    };
+  }, [loaderActive]);
   useSiteMotion(siteRef, page, motionPaused);
   useHeroMotion(heroRef, motionPaused);
   useSmoothScroll();
@@ -183,7 +211,6 @@ export default function App() {
     <div
       className="site-shell"
       ref={siteRef}
-      data-startup-pending={developmentNoticeOpen}
     >
       <a className="skip-link" href="#main">
         {t.header.skip}
@@ -261,87 +288,59 @@ export default function App() {
               </div>
             </section>
 
-            <section id="about" className="intro-section">
-              <div className="container">
-                <div className="center-heading" data-motion="heading">
+            <section
+              id="about"
+              className="intro-section about-section"
+              aria-labelledby="about-title"
+            >
+              <div className="container about-layout">
+                <div className="about-copy" data-motion="heading">
                   <SectionIcon variant="support" />
-                  <h2>
-                    {t.calm.introFirst}
-                    <br />
-                    <span>{t.calm.introAccent}</span>
-                    <br />
-                    {t.calm.introLast}
-                  </h2>
-                  <p>{t.calm.introDescription}</p>
+                  <p className="eyebrow">{t.meist.eyebrow}</p>
+                  <h2 id="about-title">{t.meist.title}</h2>
+                  <p>{t.meist.description}</p>
+                  <a className="about-company" href="/company/">
+                    <Building2 size={18} aria-hidden="true" />
+                    {t.meist.companyLink}
+                    <ArrowUpRight size={16} aria-hidden="true" />
+                  </a>
                 </div>
-                <div className="intro-facts">
-                  <div className="fact-column">
-                    {t.calm.facts.slice(0, 2).map((fact) => (
-                      <div
-                        className="intro-fact"
-                        data-motion="copy"
-                        key={fact.value}
-                      >
+                <ul className="about-facts">
+                  {t.meist.facts.map((fact, index) => {
+                    const Icon = aboutIcons[fact.id];
+                    const content = (
+                      <>
+                        <span className="about-fact-icon" aria-hidden="true">
+                          <Icon size={22} />
+                        </span>
                         <strong>{fact.value}</strong>
                         <span>{fact.label}</span>
-                      </div>
-                    ))}
-                  </div>
-                  <IntroComposition paused={motionPaused}>
-                    <div className="intro-artworks">
-                      <span className="intro-contact">
-                        <img
-                          className="service-art"
-                          src="/images/intro/botanical-butterfly.webp"
-                          alt=""
-                          width="512"
-                          height="512"
-                          loading="lazy"
-                        />
-                      </span>
-                      <span className="intro-leaf">
-                        <img
-                          className="service-art art-flower"
-                          src="/images/service-flower.webp"
-                          alt=""
-                          width="512"
-                          height="560"
-                          loading="lazy"
-                        />
-                      </span>
-                      <span className="intro-care">
-                        <img
-                          className="service-art"
-                          src="/images/intro/glass-nest.webp"
-                          alt=""
-                          width="512"
-                          height="512"
-                          loading="lazy"
-                        />
-                      </span>
-                    </div>
-                    <img
-                      className="intro-branch"
-                      src="/images/calm-branch.webp"
-                      alt=""
-                      width="1536"
-                      height="512"
-                      loading="lazy"
-                    />
-                  </IntroComposition>
-                  <div className="fact-column">
-                    {t.calm.facts.slice(2).map((fact) => (
-                      <div
-                        className="intro-fact"
+                      </>
+                    );
+                    return (
+                      <li
+                        key={fact.id}
                         data-motion="copy"
-                        key={fact.value}
+                        data-motion-delay={String(index * 70)}
                       >
-                        <strong>{fact.value}</strong>
-                        <span>{fact.label}</span>
-                      </div>
-                    ))}
-                  </div>
-                </div>
+                        {fact.id === "booking" ? (
+                          <button
+                            type="button"
+                            className="about-fact"
+                            onClick={() => openBooking()}
+                            aria-haspopup="dialog"
+                          >
+                            {content}
+                          </button>
+                        ) : (
+                          <a className="about-fact" href={aboutLinks[fact.id]}>
+                            {content}
+                          </a>
+                        )}
+                      </li>
+                    );
+                  })}
+                </ul>
               </div>
             </section>
 
@@ -564,6 +563,18 @@ export default function App() {
                       <span>{t.contact.visitNote}</span>
                     </div>
                   </div>
+                  <div
+                    className="contact-address contact-hours"
+                    data-motion="line"
+                    data-motion-delay="210"
+                  >
+                    <Clock size={20} />
+                    <div>
+                      <small>{tr("Часы работы")}</small>
+                      <p>{tr(organization.hours)}</p>
+                      <span>{tr("Приём по предварительной записи")}</span>
+                    </div>
+                  </div>
                 </div>
               </div>
             </section>
@@ -626,6 +637,7 @@ export default function App() {
                 <a href={`mailto:${organization.email}`}>
                   {organization.email}
                 </a>
+                <span>{tr(organization.hours)}</span>
                 <address>{tr(organization.legalAddress)}</address>
               </div>
               <nav
@@ -672,8 +684,6 @@ export default function App() {
               <a href="#main">{t.common.backTop} ↑</a>
             </div>
             <div className="meadow-disclosure">
-              <span>{t.footer.imageNote}</span>
-              <span>{t.footer.prototype}</span>
               {/* Developer credit: a followed link on purpose (backlink for Tarkva). */}
               <a
                 className="meadow-credit"
@@ -692,7 +702,7 @@ export default function App() {
         ref={contentDialog}
         contentKey={`${page}:${hash}`}
         closeLabel={t.common.close}
-        open={!developmentNoticeOpen && (!!service || unknownPage)}
+        open={!!service || unknownPage}
         onClose={closeContent}
         title={service?.shortTitle || t.common.notFound}
         className={service ? `service-detail theme-${service.theme}` : ""}
@@ -751,12 +761,6 @@ export default function App() {
         phone={organization.phone}
       />
       <AccessibilityWidget />
-      {developmentNoticeOpen && (
-        <DevelopmentNotice
-          open={developmentNoticeOpen}
-          onDismiss={() => setDevelopmentNoticeOpen(false)}
-        />
-      )}
     </div>
   );
 }

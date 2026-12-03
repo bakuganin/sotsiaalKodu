@@ -298,10 +298,12 @@
   font-size: 0.75rem;
   line-height: 1.5;
 }
+/* Only the developer credit remains here, centred under the footer. */
 .meadow-disclosure {
   display: flex;
   flex-wrap: wrap;
-  justify-content: space-between;
+  justify-content: center;
+  align-items: center;
   gap: 12px;
   margin-top: 14px;
   color: #e0e5dc;

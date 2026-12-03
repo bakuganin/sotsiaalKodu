@@ -1,31 +1,56 @@
 // Inlined in the document head by Vite: independent of the application bundle.
+// The brand mark fills with colour while the page loads; then the mark fades,
+// the curtain opens and the page entrances start behind it (design/PRELOADER.md).
 (() => {
   const root = document.documentElement;
   const startedAt = performance.now();
   const MAXIMUM_MS = 8000;
-  const MINIMUM_MS = 2400;
-  const FADE_MS = 650;
+  // The mark is about 70% full after one second (loader-fill in preloader.css).
+  const MINIMUM_MS = 1000;
+  // Last stretch of the fill, the fade of the mark and the curtain (260 ms
+  // delay + 760 ms in preloader.css).
+  const LEAVE_MS = 1050;
+  // Entrances start as the mark begins to fade, 60 ms before the curtain moves
+  // (its 260 ms delay in preloader.css): late enough to be seen, early enough
+  // that no block is visible finished through the opening.
+  const REVEAL_MS = 200;
   const REDUCED_MS = 150;
+  const REDUCED_LEAVE_MS = 160;
   const SEEN_KEY = "sotsiaal-preloader-seen";
   let phase = "initial";
   let loaded = document.readyState === "complete";
   let domReady = document.readyState !== "loading";
   let reduced = false;
+  let revealed = false;
+  let shownAt;
   let minimumTimer;
-  let fadeTimer;
-  let timeoutFadeTimer;
+  let leaveTimer;
+  let revealTimer;
+  let timeoutLeaveTimer;
   let maximumTimer;
   let motionQuery;
 
   const content = () => document.getElementById("root");
   const elapsed = () => performance.now() - startedAt;
 
+  // Page entrances start as the curtain begins to open, behind it, so no block
+  // is ever seen finished first and then animated again.
+  function reveal(reason) {
+    if (revealed) return;
+    revealed = true;
+    window.dispatchEvent(new CustomEvent("site:reveal", { detail: { reason } }));
+  }
+
   function finish(reason) {
     if (phase === "ready") return;
     phase = "ready";
-    [minimumTimer, fadeTimer, timeoutFadeTimer, maximumTimer].forEach(
-      clearTimeout,
-    );
+    [
+      minimumTimer,
+      leaveTimer,
+      revealTimer,
+      timeoutLeaveTimer,
+      maximumTimer,
+    ].forEach(clearTimeout);
     window.removeEventListener("load", onLoad);
     document.removeEventListener("visibilitychange", onVisibilityChange);
     motionQuery?.removeEventListener("change", onMotionChange);
@@ -36,8 +61,9 @@
       app.inert = false;
       app.removeAttribute("aria-hidden");
     }
-    const overlay = document.getElementById("site-preloader");
-    if (overlay) overlay.hidden = true;
+    // Once it has gone, the page keeps no trace of the loading screen.
+    document.getElementById("site-preloader")?.remove();
+    reveal(reason);
     window.dispatchEvent(new CustomEvent("site:ready", { detail: { reason } }));
   }
 
@@ -45,12 +71,15 @@
     if (phase === "ready" || phase === "leaving") return;
     phase = "leaving";
     root.dataset.loaderState = "leaving";
-    // The document is visible behind the fade, but remains inert until ready.
-    fadeTimer = window.setTimeout(
+    // Without the curtain (reduced motion) there is nothing to wait for.
+    if (reduced) reveal(reason);
+    else revealTimer = window.setTimeout(() => reveal(reason), REVEAL_MS);
+    // The document is visible behind the curtain, but remains inert until ready.
+    leaveTimer = window.setTimeout(
       () => finish(reason),
       Math.max(
         0,
-        Math.min(reduced ? REDUCED_MS : FADE_MS, MAXIMUM_MS - elapsed()),
+        Math.min(reduced ? REDUCED_LEAVE_MS : LEAVE_MS, MAXIMUM_MS - elapsed()),
       ),
     );
   }
@@ -58,7 +87,9 @@
   function checkLoaded() {
     if (phase !== "loading" || !loaded || !domReady) return;
     window.clearTimeout(minimumTimer);
-    const remaining = (reduced ? REDUCED_MS : MINIMUM_MS) - elapsed();
+    // The minimum counts from the first painted frame, when the fill starts.
+    const shown = shownAt === undefined ? 0 : performance.now() - shownAt;
+    const remaining = (reduced ? REDUCED_MS : MINIMUM_MS) - shown;
     if (remaining <= 0) leave("loaded");
     else minimumTimer = window.setTimeout(checkLoaded, remaining);
   }
@@ -118,15 +149,18 @@
       motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
       reduced = motionQuery.matches || savedReduced;
       root.dataset.loaderMotion = reduced ? "reduced" : "full";
-      // Both deadlines start before loading the React module. The fade is
+      window.requestAnimationFrame(() => {
+        shownAt = performance.now();
+      });
+      // Both deadlines start before loading the React module. The curtain is
       // included in the eight-second ceiling, even when window.load is stuck.
       maximumTimer = window.setTimeout(
         () => finish("timeout"),
         Math.max(0, MAXIMUM_MS - elapsed()),
       );
-      timeoutFadeTimer = window.setTimeout(
+      timeoutLeaveTimer = window.setTimeout(
         () => leave("timeout"),
-        Math.max(0, MAXIMUM_MS - FADE_MS - elapsed()),
+        Math.max(0, MAXIMUM_MS - LEAVE_MS - elapsed()),
       );
       window.addEventListener("load", onLoad, { once: true });
       document.addEventListener("visibilitychange", onVisibilityChange);

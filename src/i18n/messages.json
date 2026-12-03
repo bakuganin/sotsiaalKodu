@@ -2334,5 +2334,377 @@
   "Email": [
     "E-post",
     "Email"
+  ],
+  "Социальный работник, психологи, логопеды, специальные педагоги, физиотерапевт и консультант по опыту в одной команде. Помогаем взрослым, детям и семьям: реабилитация, консультации специалистов и услуги здравоохранения.": [
+    "Sotsiaaltöötaja, psühholoogid, logopeedid, eripedagoogid, füsioterapeut ja kogemusnõustaja ühes meeskonnas. Toetame täiskasvanuid, lapsi ja peresid: rehabilitatsioon, spetsialistide nõustamine ja tervishoiuteenused.",
+    "A social worker, psychologists, speech therapists, special education teachers, a physiotherapist and a peer counsellor in one team. We support adults, children and families with rehabilitation, specialist consultations and healthcare services."
+  ],
+  "4 направления": [
+    "4 teenusesuunda",
+    "4 service areas"
+  ],
+  "Реабилитация, платные услуги и услуги здравоохранения": [
+    "Rehabilitatsioon, tasulised teenused ja tervishoiuteenused",
+    "Rehabilitation, paid services and healthcare services"
+  ],
+  "8 специалистов": [
+    "8 spetsialisti",
+    "8 specialists"
+  ],
+  "Социальный работник, психологи, логопеды, физиотерапевт": [
+    "Sotsiaaltöötaja, psühholoogid, logopeedid, füsioterapeut",
+    "Social worker, psychologists, speech therapists, physiotherapist"
+  ],
+  "Пн-Пт 9:00-17:00": [
+    "E-R 9.00-17.00",
+    "Mon-Fri 9:00-17:00"
+  ],
+  "Приём по предварительной записи": [
+    "Vastuvõtt eelneval kokkuleppel",
+    "Appointments by prior arrangement"
+  ],
+  "Запись на приём": [
+    "Broneeri aeg",
+    "Book an appointment"
+  ],
+  "Через сайт, по телефону или почте": [
+    "Veebilehel, telefoni või e-posti teel",
+    "On the website, by phone or by email"
+  ],
+  "Часы работы": [
+    "Tööaeg",
+    "Working hours"
+  ],
+  "Порядок рассмотрения жалоб": [
+    "Kaebuste lahendamise kord",
+    "Complaints procedure"
+  ],
+  "Условия оказания услуг": [
+    "Teenuse osutamise tingimused",
+    "Terms of service provision"
+  ],
+  "Как подать жалобу или предложение, в какие сроки мы отвечаем и куда ещё можно обратиться": [
+    "Kuidas esitada kaebust või ettepanekut, millise aja jooksul vastame ja kuhu veel saab pöörduda",
+    "How to submit a complaint or suggestion, how soon we reply and where else you can turn"
+  ],
+  "Как записаться, перенести или отменить встречу, как оплачиваются услуги и какие права и обязанности есть у сторон": [
+    "Kuidas aega broneerida, muuta või tühistada, kuidas teenuste eest tasutakse ning millised on poolte õigused ja kohustused",
+    "How to book, move or cancel an appointment, how services are paid for and what rights and obligations each side has"
+  ],
+  "Общие положения": [
+    "Üldsätted",
+    "General provisions"
+  ],
+  "Жалобу, вопрос или предложение может подать каждый, кто получал наши услуги или хотел их получить, а также его законный представитель или представитель по доверенности.": [
+    "Kaebuse, küsimuse või ettepaneku võib esitada igaüks, kes on meie teenuseid saanud või soovinud saada, samuti tema seaduslik esindaja või volitatud esindaja.",
+    "Anyone who has received or wished to receive our services may submit a complaint, question or suggestion, as may their legal representative or authorised representative."
+  ],
+  "Доверенность оформляется письменно в свободной форме, но из неё должно быть однозначно понятно, кто кого представляет.": [
+    "Volitus vormistatakse kirjalikult vabas vormis, kuid sellest peab üheselt selguma, kes keda esindab.",
+    "An authorisation is made in writing in free form, but it must be clear who represents whom."
+  ],
+  "Жалобу можно подать устно или письменно, на эстонском или русском языке.": [
+    "Kaebuse võib esitada suuliselt või kirjalikult, eesti või vene keeles.",
+    "A complaint may be made orally or in writing, in Estonian or Russian."
+  ],
+  "Сведения в жалобе, в том числе данные о здоровье, обрабатываются конфиденциально, в соответствии с Общим регламентом ЕС о защите данных и эстонским Законом о защите персональных данных.": [
+    "Kaebuses sisalduvaid andmeid, sealhulgas terviseandmeid, töödeldakse konfidentsiaalselt kooskõlas isikuandmete kaitse üldmääruse ja isikuandmete kaitse seadusega.",
+    "Information in a complaint, including health data, is handled confidentially in line with the EU General Data Protection Regulation and the Estonian Personal Data Protection Act."
+  ],
+  "Подача жалобы не влияет на дальнейшее оказание вам услуг.": [
+    "Kaebuse esitamine ei mõjuta teile teenuste edasist osutamist.",
+    "Making a complaint does not affect the services you continue to receive."
+  ],
+  "Письменная жалоба": [
+    "Kirjalik kaebus",
+    "Written complaint"
+  ],
+  "Письменную жалобу можно отправить по электронной почте на ": [
+    "Kirjaliku kaebuse saab saata e-posti aadressile ",
+    "A written complaint can be sent by email to "
+  ],
+  ", по почте на адрес ": [
+    ", posti teel aadressile ",
+    ", by post to "
+  ],
+  " или передать лично.": [
+    " või anda üle isiklikult.",
+    " or handed over in person."
+  ],
+  "В жалобе укажите имя (и имя представителя, если обращается представитель), что и когда произошло, чего вы просите, а также как и куда отправить ответ.": [
+    "Märkige kaebuses nimi (ja esindaja nimi, kui pöördub esindaja), mis ja millal juhtus, mida palute ning kuidas ja kuhu vastus saata.",
+    "Please state your name (and your representative's name, if a representative is applying), what happened and when, what you are asking for, and how and where to send the reply."
+  ],
+  "Все письменные жалобы регистрируются и хранятся отдельно от других документов.": [
+    "Kõik kirjalikud kaebused registreeritakse ja neid säilitatakse muudest dokumentidest eraldi.",
+    "All written complaints are registered and kept separately from other documents."
+  ],
+  "Член правления отвечает письменно в течение 10 рабочих дней. Если для решения нужно больше времени, мы сообщим новый срок и причину.": [
+    "Juhatuse liige vastab kirjalikult 10 tööpäeva jooksul. Kui lahendamiseks kulub rohkem aega, teatame uue tähtaja ja põhjuse.",
+    "A member of the management board replies in writing within 10 working days. If more time is needed, we will let you know the new deadline and the reason."
+  ],
+  "Устная жалоба": [
+    "Suuline kaebus",
+    "Oral complaint"
+  ],
+  "Устную жалобу можно высказать по телефону ": [
+    "Suulise kaebuse saab esitada telefonil ",
+    "An oral complaint can be made by phone on "
+  ],
+  " или лично на встрече.": [
+    " või isiklikult kohtumisel.",
+    " or in person at a meeting."
+  ],
+  "Мы записываем дату, имя заявителя, краткое описание проблемы и принятое решение.": [
+    "Registreerime kuupäeva, pöörduja nime, probleemi lühikirjelduse ja tehtud otsuse.",
+    "We record the date, the person's name, a short description of the problem and the decision taken."
+  ],
+  "Член правления отвечает сразу или в течение 10 рабочих дней, устно или письменно, как вам удобнее. Если нужно больше времени, мы сообщим новый срок.": [
+    "Juhatuse liige vastab kohe või 10 tööpäeva jooksul suuliselt või kirjalikult, nagu teile sobib. Kui on vaja rohkem aega, teatame uue tähtaja.",
+    "A member of the management board replies straight away or within 10 working days, orally or in writing, as you prefer. If more time is needed, we will let you know the new deadline."
+  ],
+  "Куда ещё можно обратиться": [
+    "Kuhu veel pöörduda",
+    "Where else you can turn"
+  ],
+  "Если вы не согласны с нашим ответом или хотите обратиться напрямую, вы вправе связаться с учреждениями, которые организуют, финансируют или контролируют услуги:": [
+    "Kui te ei ole meie vastusega nõus või soovite pöörduda otse, võite võtta ühendust asutustega, kes teenuseid korraldavad, rahastavad või nende üle järelevalvet teevad:",
+    "If you disagree with our reply or wish to contact them directly, you may turn to the authorities that organise, fund or supervise the services:"
+  ],
+  "социальная реабилитация": [
+    "sotsiaalne rehabilitatsioon",
+    "social rehabilitation"
+  ],
+  "трудовая реабилитация": [
+    "tööalane rehabilitatsioon",
+    "vocational rehabilitation"
+  ],
+  "услуги здравоохранения по направлению": [
+    "saatekirjaga tervishoiuteenused",
+    "healthcare services with a referral"
+  ],
+  "надзор за услугами здравоохранения": [
+    "tervishoiuteenuste järelevalve",
+    "supervision of healthcare services"
+  ],
+  "социальная сфера и здравоохранение": [
+    "sotsiaal- ja tervisevaldkond",
+    "social affairs and health"
+  ],
+  "защита персональных данных": [
+    "isikuandmete kaitse",
+    "personal data protection"
+  ],
+  "Эти условия действуют, когда ": [
+    "Need tingimused kehtivad, kui ",
+    "These terms apply when "
+  ],
+  " оказывает клиентам услуги: социальную и трудовую реабилитацию, консультации специалистов и услуги здравоохранения.": [
+    " osutab klientidele teenuseid: sotsiaalset ja tööalast rehabilitatsiooni, spetsialistide nõustamist ja tervishoiuteenuseid.",
+    " provides services to clients: social and vocational rehabilitation, specialist consultations and healthcare services."
+  ],
+  "Если услуга оплачивается по направлению Sotsiaalkindlustusamet, Töötukassa или Tervisekassa, применяются также правила этого учреждения.": [
+    "Kui teenust rahastatakse Sotsiaalkindlustusameti, Töötukassa või Tervisekassa suunamisel, kehtivad ka selle asutuse reeglid.",
+    "If a service is funded through a referral from Sotsiaalkindlustusamet, Töötukassa or Tervisekassa, that institution's rules also apply."
+  ],
+  "Записываясь на услугу, клиент подтверждает, что ознакомился с этими условиями.": [
+    "Teenusele registreerudes kinnitab klient, et on nende tingimustega tutvunud.",
+    "By booking a service, the client confirms that they have read these terms."
+  ],
+  "Как оказываются услуги": [
+    "Teenuste osutamine",
+    "How services are provided"
+  ],
+  "Мы оказываем услуги по профессиональным стандартам и хорошей практике, с учётом потребностей каждого клиента.": [
+    "Osutame teenuseid kutsestandardite ja hea tava kohaselt, arvestades iga kliendi vajadusi.",
+    "We provide services in line with professional standards and good practice, taking each client's needs into account."
+  ],
+  "Содержание, продолжительность, место и стоимость услуги согласуются с клиентом до её начала.": [
+    "Teenuse sisu, kestus, toimumiskoht ja hind lepitakse kliendiga kokku enne teenuse algust.",
+    "The content, duration, place and price of a service are agreed with the client before it starts."
+  ],
+  "Если специалист заболел или по другой уважительной причине не может провести встречу, мы сообщим об этом как можно раньше и предложим другое время или другого специалиста.": [
+    "Kui spetsialist haigestub või ei saa muul mõjuval põhjusel kohtumist läbi viia, teatame sellest esimesel võimalusel ning pakume uut aega või teist spetsialisti.",
+    "If a specialist falls ill or cannot hold a meeting for another valid reason, we will let you know as early as possible and offer another time or another specialist."
+  ],
+  "Услуги не предназначены для экстренной помощи. При угрозе жизни или здоровью звоните 112.": [
+    "Teenused ei ole mõeldud erakorraliseks abiks. Elu või tervise ohu korral helistage 112.",
+    "Our services are not intended for emergencies. If life or health is in danger, call 112."
+  ],
+  "Права и обязанности клиента": [
+    "Kliendi õigused ja kohustused",
+    "Client's rights and obligations"
+  ],
+  "Клиент обязуется:": [
+    "Klient kohustub:",
+    "The client agrees to:"
+  ],
+  "сообщать верные и полные сведения, нужные для услуги;": [
+    "esitama teenuse jaoks vajalikud õiged ja täielikud andmed;",
+    "provide correct and complete information needed for the service;"
+  ],
+  "следовать рекомендациям, согласованным со специалистом;": [
+    "järgima spetsialistiga kokku lepitud soovitusi;",
+    "follow the recommendations agreed with the specialist;"
+  ],
+  "приходить на встречу в согласованное время.": [
+    "saabuma kohtumisele kokkulepitud ajal.",
+    "arrive for meetings at the agreed time."
+  ],
+  "Клиент вправе:": [
+    "Kliendil on õigus:",
+    "The client has the right to:"
+  ],
+  "получать понятные объяснения, что входит в услугу и зачем она нужна;": [
+    "saada selgitusi, mida teenus sisaldab ja milleks see on mõeldud;",
+    "receive a clear explanation of what the service includes and what it is for;"
+  ],
+  "задавать вопросы и получать ответы;": [
+    "esitada küsimusi ja saada vastuseid;",
+    "ask questions and get answers;"
+  ],
+  "отказаться от услуги, предупредив нас в сроки, указанные ниже;": [
+    "teenusest loobuda, teatades sellest allpool toodud tähtaegadel;",
+    "stop the service by letting us know within the time limits below;"
+  ],
+  "подать жалобу, как описано в ": [
+    "esitada kaebuse vastavalt ",
+    "make a complaint as described in the "
+  ],
+  "порядке рассмотрения жалоб": [
+    "kaebuste lahendamise korrale",
+    "complaints procedure"
+  ],
+  "Запись, перенос и отмена": [
+    "Aja broneerimine, muutmine ja tühistamine",
+    "Booking, rescheduling and cancelling"
+  ],
+  "Записаться можно по телефону, по электронной почте или через форму на сайте. Время встречи считается согласованным после нашего подтверждения.": [
+    "Aja saab broneerida telefoni, e-posti või veebilehe vormi kaudu. Kohtumise aeg loetakse kokkulepituks pärast meie kinnitust.",
+    "You can book by phone, by email or through the form on the website. A meeting time is agreed once we have confirmed it."
+  ],
+  "Если вы не можете прийти, сообщите нам не позднее чем за 24 часа до начала встречи. За своевременную отмену или перенос плата не взимается.": [
+    "Kui te ei saa tulla, teatage sellest hiljemalt 24 tundi enne kohtumise algust. Õigeaegse tühistamise või ümberbroneerimise eest tasu ei võeta.",
+    "If you cannot come, let us know at least 24 hours before the meeting starts. Cancelling or rescheduling in time is free of charge."
+  ],
+  "Неявка и поздняя отмена": [
+    "Mitteilmumine ja hiline tühistamine",
+    "No-shows and late cancellations"
+  ],
+  "Если клиент не пришёл без предупреждения или отменил платную встречу менее чем за 24 часа, мы вправе потребовать плату за неявку. Её размер сообщается при записи.": [
+    "Kui klient ei ilmu ette teatamata või tühistab tasulise kohtumise vähem kui 24 tundi enne algust, on meil õigus nõuda mitteilmumise tasu. Tasu suurusest teavitame broneerimisel.",
+    "If a client does not come without notice or cancels a paid meeting less than 24 hours in advance, we may charge a no-show fee. The amount is given when booking."
+  ],
+  "Плата возмещает время специалиста, которое было зарезервировано и не использовано.": [
+    "Tasu hüvitab spetsialisti broneeritud, kuid kasutamata jäänud aja.",
+    "The fee covers the specialist's time that was reserved but not used."
+  ],
+  "При внезапной болезни или другой уважительной причине мы можем не взимать плату.": [
+    "Äkilise haigestumise või muu mõjuva põhjuse korral võime tasust loobuda.",
+    "In the case of sudden illness or another valid reason, we may waive the fee."
+  ],
+  "Для услуг по направлению действуют правила финансирующего учреждения.": [
+    "Suunamisega teenuste puhul kehtivad rahastava asutuse reeglid.",
+    "For services provided with a referral, the funding institution's rules apply."
+  ],
+  "Оплата": [
+    "Tasumine",
+    "Payment"
+  ],
+  "Стоимость платных услуг сообщается до начала услуги.": [
+    "Tasuliste teenuste hinnast teavitame enne teenuse algust.",
+    "The price of paid services is given before the service starts."
+  ],
+  "Оплата производится по договорённости: до встречи, сразу после неё или по счёту.": [
+    "Tasumine toimub kokkuleppel: enne kohtumist, vahetult pärast seda või arve alusel.",
+    "Payment is made as agreed: before the meeting, straight after it or by invoice."
+  ],
+  "Услуги по направлению оплачивает направившее учреждение в соответствии со своим решением.": [
+    "Suunamisega teenuste eest tasub suunanud asutus vastavalt oma otsusele.",
+    "Services provided with a referral are paid for by the referring institution in line with its decision."
+  ],
+  "Мы вправе не оказывать новую платную услугу, пока не оплачены предыдущие счета.": [
+    "Meil on õigus jätta uus tasuline teenus osutamata, kuni varasemad arved on tasumata.",
+    "We may decline a new paid service while previous invoices remain unpaid."
+  ],
+  "Ответственность": [
+    "Vastutus",
+    "Liability"
+  ],
+  "Мы отвечаем за качество услуг в соответствии с законом и профессиональными стандартами.": [
+    "Vastutame teenuste kvaliteedi eest vastavalt seadusele ja kutsestandarditele.",
+    "We are responsible for the quality of our services in accordance with the law and professional standards."
+  ],
+  "Мы не отвечаем за последствия, вызванные неверными сведениями клиента или несоблюдением согласованных рекомендаций.": [
+    "Me ei vastuta tagajärgede eest, mis on tingitud kliendi esitatud valedest andmetest või kokkulepitud soovituste mittejärgimisest.",
+    "We are not responsible for consequences caused by incorrect information from the client or by not following the agreed recommendations."
+  ],
+  "Мы обрабатываем персональные данные клиентов, включая сведения о здоровье, только для оказания услуги и в соответствии с законом. Подробнее в ": [
+    "Töötleme klientide isikuandmeid, sealhulgas terviseandmeid, ainult teenuse osutamiseks ja kooskõlas seadusega. Täpsem teave on ",
+    "We process clients' personal data, including health data, only to provide the service and in accordance with the law. More in our "
+  ],
+  "Заключительные положения": [
+    "Lõppsätted",
+    "Final provisions"
+  ],
+  "Мы можем изменять эти условия, публикуя новую редакцию на этой странице. Изменения действуют с даты публикации, если не указано иное.": [
+    "Võime neid tingimusi muuta, avaldades uue redaktsiooni sellel lehel. Muudatused kehtivad avaldamisest, kui ei ole märgitud teisiti.",
+    "We may change these terms by publishing a new version on this page. Changes apply from publication unless stated otherwise."
+  ],
+  "Споры решаются прежде всего путём переговоров, а если договориться не удалось, по законам Эстонской Республики.": [
+    "Vaidlused lahendatakse eelkõige läbirääkimiste teel, kokkuleppe puudumisel Eesti Vabariigi õigusaktide kohaselt.",
+    "Disputes are settled first by negotiation and, failing agreement, under the laws of the Republic of Estonia."
+  ],
+  "Порядок рассмотрения жалоб — Sotsiaal Kodu": [
+    "Kaebuste lahendamise kord — Sotsiaal Kodu",
+    "Complaints procedure — Sotsiaal Kodu"
+  ],
+  "Условия оказания услуг — Sotsiaal Kodu": [
+    "Teenuse osutamise tingimused — Sotsiaal Kodu",
+    "Terms of service provision — Sotsiaal Kodu"
+  ],
+  "Как подать жалобу или предложение в Sotsiaalsete Teenuste Kodu OÜ, в какие сроки мы отвечаем и куда ещё можно обратиться.": [
+    "Kuidas esitada kaebust või ettepanekut Sotsiaalsete Teenuste Kodu OÜ-le, millise aja jooksul vastame ja kuhu veel saab pöörduda.",
+    "How to submit a complaint or suggestion to Sotsiaalsete Teenuste Kodu OÜ, how soon we reply and where else you can turn."
+  ],
+  "Условия оказания услуг Sotsiaalsete Teenuste Kodu OÜ: запись, отмена, неявка, оплата, ответственность и персональные данные.": [
+    "Sotsiaalsete Teenuste Kodu OÜ teenuse osutamise tingimused: broneerimine, tühistamine, mitteilmumine, tasumine, vastutus ja isikuandmed.",
+    "Terms of service provision of Sotsiaalsete Teenuste Kodu OÜ: booking, cancelling, no-shows, payment, liability and personal data."
+  ],
+  "Онлайн-запись пока работает в демонстрационном режиме и не отправляет обращения.": [
+    "Veebibroneerimine toimib praegu näidisena ega saada pöördumisi.",
+    "Online booking currently operates in demo mode and does not send enquiries."
+  ],
+  "Браузер запоминает выбранный язык, параметры доступности и то, что загрузочный экран уже показан. Эти записи не отправляются организации. Подробнее — на странице": [
+    "Brauser jätab meelde valitud keele, ligipääsetavuse seaded ja selle, et laadimisekraani on juba näidatud. Neid kirjeid organisatsioonile ei saadeta. Lisateavet leiate lehelt",
+    "The browser remembers your chosen language, accessibility preferences and that the loading screen has already been shown. These records are not sent to the organisation. Read more on the page about"
+  ],
+  "Выбранный язык и настройки доступности остаются в браузере до изменения или удаления данных сайта. Отметка о показе загрузочного экрана хранится в течение сеанса вкладки; браузер может восстановить её при восстановлении сеанса.": [
+    "Valitud keel ja ligipääsetavuse seaded jäävad brauserisse kuni nende muutmise või veebilehe andmete kustutamiseni. Laadimisekraani näitamise märge säilib vahelehe seansi jooksul; brauser võib selle seansi taastamisel taastada.",
+    "Your chosen language and accessibility preferences remain in the browser until changed or site data is deleted. The loading screen record lasts for the tab session; the browser may restore it when restoring a session."
+  ],
+  "Наш сайт использует хранилище для отображения выбранных настроек и чтобы не показывать загрузочный экран повторно. Эти данные не содержат имени, телефона, электронной почты или рекламного идентификатора.": [
+    "Veebileht kasutab salvestusruumi valitud seadete rakendamiseks ja selleks, et laadimisekraani ei näidataks korduvalt. Need andmed ei sisalda nime, telefoninumbrit, e-posti aadressi ega reklaamiidentifikaatorit.",
+    "Our website uses storage to apply selected preferences and to avoid showing the loading screen again. This data does not contain a name, phone number, email address or advertising identifier."
+  ],
+  "Загрузочный экран": [
+    "Laadimisekraan",
+    "Loading screen"
+  ],
+  "Отметка о том, что загрузочный экран уже показан в этой вкладке, чтобы не показывать его при каждом переходе и обновлении.": [
+    "Märge selle kohta, et laadimisekraani on selles vahelehes juba näidatud, et seda ei kuvataks igal lehevahetusel ja uuesti laadimisel.",
+    "A record that the loading screen has already been shown in this tab, so it is not shown on every page change or reload."
+  ],
+  "sessionStorage, после первого показа": [
+    "sessionStorage, pärast esimest kuvamist",
+    "sessionStorage, after the first display"
+  ],
+  "Чтобы полностью удалить записи, откройте настройки конфиденциальности браузера и удалите данные этого сайта. Можно также запретить локальное хранение. Основные страницы останутся доступны, но настройки могут не запоминаться, а загрузочный экран — появляться снова.": [
+    "Kirjete täielikuks kustutamiseks avage brauseri privaatsusseaded ja kustutage selle veebilehe andmed. Võite ka kohaliku salvestamise keelata. Põhilehed jäävad kättesaadavaks, kuid seaded ei pruugi meelde jääda ja laadimisekraan võib uuesti ilmuda.",
+    "To remove the entries completely, open your browser's privacy settings and delete this site's data. You can also block local storage. The main pages will remain accessible, but preferences may not be remembered and the loading screen may reappear."
+  ],
+  "Календарь, даты и время в форме записи пока приведены для примера. Кнопка «Проверить запись» создаёт только предпросмотр: заявка не отправляется, время не бронируется, договор не заключается и оплата не взимается.": [
+    "Broneerimisvormi kalender, kuupäevad ja kellaajad on praegu näited. Nupp „Kontrolli broneeringut” loob ainult eelvaate: taotlust ei saadeta, aega ei broneerita, lepingut ei sõlmita ja tasu ei võeta.",
+    "The calendar, dates and times in the booking form are currently examples. “Review booking” creates a preview only: no request is sent, no time is reserved, no contract is formed and no payment is taken."
   ]
 }

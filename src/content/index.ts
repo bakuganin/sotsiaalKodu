@@ -21,6 +21,8 @@ export const organization = {
   phone: "+37253495001",
   phoneDisplay: "+372 5349 5001",
   email: "natalia.umarova@gmail.com",
+  // Agreed with Eduard East on 03.12.2026; appointments are still arranged in advance.
+  hours: "Пн-Пт 9:00-17:00",
   legalAddress: "Tuleviku tn 7, 20307 Narva, Ida-Virumaa, Эстония",
   registeredAddress: "Ida-Viru maakond, Narva linn, Tuleviku tn 7, 20307",
   legalForm: "Osaühing (OÜ) — общество с ограниченной ответственностью",

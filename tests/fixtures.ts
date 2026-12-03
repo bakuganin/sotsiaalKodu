@@ -2,17 +2,17 @@ import { test as base } from "@playwright/test";
 
 export * from "@playwright/test";
 
-type NoticeOptions = {
-  developmentNotice: "dismissed" | "first-visit";
+type SiteOptions = {
+  preloader: "seen" | "first-visit";
   siteLocale: "et" | "ru" | "en" | "default";
 };
 
-// Feature suites start after the introductory notice. Its own suite exercises
-// a real first visit instead of automatically clicking through the overlay.
-export const test = base.extend<NoticeOptions>({
-  developmentNotice: ["dismissed", { option: true }],
+// Feature suites start after the loading screen, as on a second page load in
+// the same tab. The loader suites exercise a real first visit instead.
+export const test = base.extend<SiteOptions>({
+  preloader: ["seen", { option: true }],
   siteLocale: ["ru", { option: true }],
-  context: async ({ context, developmentNotice, siteLocale }, use) => {
+  context: async ({ context, preloader, siteLocale }, use) => {
     if (siteLocale !== "default") {
       await context.addInitScript((locale) => {
         try {
@@ -22,10 +22,10 @@ export const test = base.extend<NoticeOptions>({
         }
       }, siteLocale);
     }
-    if (developmentNotice === "dismissed") {
+    if (preloader === "seen") {
       await context.addInitScript(() => {
         try {
-          sessionStorage.setItem("sotsiaal-development-notice-dismissed", "1");
+          sessionStorage.setItem("sotsiaal-preloader-seen", "1");
         } catch {
           // Storage failure scenarios provide their own fallback assertions.
         }

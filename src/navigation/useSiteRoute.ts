@@ -1,10 +1,23 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 
-export type LegalPageId = "company" | "privacy" | "cookies" | "terms";
+export type LegalPageId =
+  | "company"
+  | "service-terms"
+  | "complaints"
+  | "privacy"
+  | "cookies"
+  | "terms";
 export type SitePage = "home" | "services" | "team" | "contact" | LegalPageId;
 
 export function isLegalPage(page: SitePage): page is LegalPageId {
-  return ["company", "privacy", "cookies", "terms"].includes(page);
+  return [
+    "company",
+    "service-terms",
+    "complaints",
+    "privacy",
+    "cookies",
+    "terms",
+  ].includes(page);
 }
 
 const routePaths: Record<string, SitePage> = {
@@ -13,6 +26,8 @@ const routePaths: Record<string, SitePage> = {
   "/team": "team",
   "/contact": "contact",
   "/company": "company",
+  "/service-terms": "service-terms",
+  "/complaints": "complaints",
   "/privacy": "privacy",
   "/cookies": "cookies",
   "/terms": "terms",

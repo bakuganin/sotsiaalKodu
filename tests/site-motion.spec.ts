@@ -9,12 +9,18 @@ const booking = (page: Page) => page.locator("dialog.booking-dialog");
 type EntranceEvent = {
   target: string;
   effect: string;
-  noticeOpen: boolean;
+  loaderState: string;
+};
+
+type CurtainSnapshot = {
+  hero: string;
+  states: string[];
 };
 
 declare global {
   interface Window {
     __entranceEvents: EntranceEvent[];
+    __curtainSnapshot?: CurtainSnapshot;
   }
 }
 
@@ -30,7 +36,7 @@ async function auditEntrances(page: Page) {
       window.__entranceEvents.push({
         target: `${element.tagName}.${element.className}:${ids.get(element)}`,
         effect,
-        noticeOpen: !!document.querySelector("dialog.development-notice[open]"),
+        loaderState: document.documentElement.dataset.loaderState ?? "",
       });
     };
     const animate = Element.prototype.animate;
@@ -54,53 +60,12 @@ async function auditEntrances(page: Page) {
       (event) => {
         if (
           event.target instanceof Element &&
-          event.target.matches(
-            ".intro-branch, .intro-artworks > *, .principles-branch",
-          )
+          event.target.matches(".principles-branch")
         )
           record(event.target, `transition:${event.propertyName}`);
       },
       true,
     );
-  });
-}
-
-async function dismissNoticeWithFrames(page: Page) {
-  return page.locator("dialog.development-notice").evaluate(async (element) => {
-    const dialog = element as HTMLDialogElement;
-    const frames: {
-      open: boolean;
-      starts: number;
-      opacity: number;
-      visiblePageBlocks: number;
-    }[] = [];
-    dialog
-      .querySelector<HTMLButtonElement>(".development-notice-continue")!
-      .click();
-    const started = performance.now();
-    do {
-      await new Promise<void>((resolve) =>
-        requestAnimationFrame(() => resolve()),
-      );
-      frames.push({
-        open: dialog.open,
-        starts: window.__entranceEvents.length,
-        opacity: Number(getComputedStyle(dialog).opacity),
-        visiblePageBlocks: [
-          ...document.querySelectorAll(
-            ".site-shell > header, .site-shell > main, .site-shell > footer",
-          ),
-        ].filter((block) => {
-          const style = getComputedStyle(block);
-          return (
-            style.visibility !== "hidden" &&
-            style.display !== "none" &&
-            Number(style.opacity) > 0
-          );
-        }).length,
-      });
-    } while (dialog.open && performance.now() - started < 5000);
-    return frames;
   });
 }
 
@@ -431,213 +396,103 @@ test("normal motion fits narrow screens during home and internal-page reveals", 
   await expectSettled(gallery);
 });
 
-test.describe("first visit", () => {
-  test.use({ developmentNotice: "first-visit" });
+// Since 03.12.2026 the first visit shows the loading screen (the brand mark
+// filling, then a curtain) instead of the development notice. No entrance may
+// start while it covers the page; they start behind the opening curtain.
+test.describe("first visit with the loading screen", () => {
+  test.use({ preloader: "first-visit" });
 
-  for (const path of ["/", "/#about", "/#team", "/services/"]) {
-    test(`all page entrances wait through the full development notice exit: ${path}`, async ({
-      page,
-    }, testInfo) => {
-      await page.setViewportSize({ width: 1440, height: 1200 });
-      await auditEntrances(page);
-      await page.goto(path);
-      const notice = page.locator("dialog.development-notice");
-      await expect(notice).toHaveCSS("opacity", "1");
-      for (const block of [
-        ".site-shell > header",
-        ".site-shell > main",
-        ".site-shell > footer",
-      ])
-        await expect(page.locator(block)).not.toBeVisible();
-      // Covers delayed image decode, independent observers, and CSS preparation.
-      await page.waitForTimeout(1400);
-      const before = await page.evaluate(() => window.__entranceEvents);
-      await testInfo.attach("entrances-behind-notice", {
-        body: JSON.stringify(before),
-        contentType: "application/json",
-      });
-      expect(before).toEqual([]);
-      if (path === "/#about")
-        await expect(page.locator(".intro-visual")).not.toHaveAttribute(
-          "data-revealed",
-          "true",
-        );
-
-      const closing = await dismissNoticeWithFrames(page);
-      expect(
-        closing.some(({ open, opacity }) => open && opacity > 0 && opacity < 1),
-      ).toBe(true);
-      expect(
-        closing.filter(({ open }) => open).every(({ starts }) => starts === 0),
-      ).toBe(true);
-      expect(
-        closing
-          .filter(({ open }) => open)
-          .every(({ visiblePageBlocks }) => visiblePageBlocks === 0),
-      ).toBe(true);
-      await expect(notice).not.toBeVisible();
-      for (const block of [
-        ".site-shell > header",
-        ".site-shell > main",
-        ".site-shell > footer",
-      ])
-        await expect(page.locator(block)).toBeVisible();
-      await page.waitForTimeout(2000);
-      const after = await page.evaluate(() => window.__entranceEvents);
-      expect(after.every(({ noticeOpen }) => !noticeOpen)).toBe(true);
-      if (path !== "/#team") expect(after.length).toBeGreaterThan(0);
-      expectNoRepeatedEntrances(after);
-    });
-  }
-
-  test("a restored principles viewport waits for the notice and each lens opens once", async ({
+  // The complaint of 03.12.2026: blocks were shown finished while the loader
+  // faded, then hid and animated in again. At the moment the curtain starts
+  // to part, every visible block must already be in its entrance.
+  test("blocks enter behind the opening curtain and are never shown finished first", async ({
     page,
   }) => {
-    await page.setViewportSize({ width: 1440, height: 1200 });
+    await page.setViewportSize({ width: 1440, height: 1000 });
     await auditEntrances(page);
+    await page.addInitScript(() => {
+      // Init scripts can run before <html> exists, so watch the whole document.
+      new MutationObserver(() => {
+        const root = document.documentElement;
+        if (root?.dataset.loaderState !== "leaving" || window.__curtainSnapshot)
+          return;
+        window.__curtainSnapshot = { hero: "pending", states: [] };
+        // Entrances are released 200 ms after leaving begins; the curtain
+        // starts to part at 260 ms and is still almost closed at 320 ms.
+        setTimeout(() => {
+          const visible = [
+            ...document.querySelectorAll<HTMLElement>("[data-motion]"),
+          ].filter((element) => {
+            const bounds = element.getBoundingClientRect();
+            return (
+              bounds.height > 0 &&
+              bounds.bottom > 0 &&
+              bounds.top < window.innerHeight * 0.94
+            );
+          });
+          window.__curtainSnapshot = {
+            hero:
+              document.querySelector<HTMLElement>(".hero-section")?.dataset
+                .heroMotion ?? "missing",
+            states: visible.map(
+              (element) => element.dataset.motionState ?? "rest",
+            ),
+          };
+        }, 320);
+      }).observe(document, {
+        attributes: true,
+        attributeFilter: ["data-loader-state"],
+        subtree: true,
+      });
+    });
     await page.goto("/");
-    const scene = page.locator(".principles-scene");
-    await expect(page.locator("dialog.development-notice")).toHaveCSS(
-      "opacity",
-      "1",
+    await expect(page.locator("html")).toHaveAttribute(
+      "data-loader-state",
+      "ready",
+      { timeout: 9000 },
     );
-    await scene.evaluate((element) =>
-      element.scrollIntoView({ block: "center", behavior: "instant" }),
-    );
-    await page.waitForTimeout(1400);
-    expect(await page.evaluate(() => window.__entranceEvents)).toEqual([]);
-    await expect(scene.locator('[data-revealed="true"]')).toHaveCount(0);
-    const closing = await dismissNoticeWithFrames(page);
+    const snapshot = await page.evaluate(() => window.__curtainSnapshot);
+    expect(snapshot?.hero).toBe("entering");
     expect(
-      closing.filter(({ open }) => open).every(({ starts }) => starts === 0),
+      snapshot!.states.every(
+        (state) => state === "running" || state === "pending",
+      ),
+      JSON.stringify(snapshot),
     ).toBe(true);
-    await expect(scene.locator('[data-revealed="true"]')).toHaveCount(3);
-    await page.waitForTimeout(1800);
     const events = await page.evaluate(() => window.__entranceEvents);
-    expect(
-      events.filter(({ effect }) => effect === "principle-lens-unfold"),
-    ).toHaveLength(3);
+    expect(events.some(({ loaderState }) => loaderState === "leaving")).toBe(
+      true,
+    );
+    expect(events.every(({ loaderState }) => loaderState !== "loading")).toBe(
+      true,
+    );
     expectNoRepeatedEntrances(events);
   });
 
-  test("hero waits for the notice, then reveals the original image with depth and a curved mask", async ({
-    page,
-  }, testInfo) => {
-    await page.setViewportSize({ width: 1440, height: 900 });
-    await page.goto("/");
-    const hero = page.locator(".hero-section");
-    await expect(page.locator("dialog.development-notice")).toBeVisible();
-    await expect(hero).toHaveAttribute("data-hero-motion", "waiting");
-    await expect(hero.locator(".hero-image > img")).toHaveAttribute(
-      "src",
-      "/images/calm-home.webp",
-    );
-    expect(
-      await hero.evaluate(
-        (element) =>
-          element
-            .getAnimations({ subtree: true })
-            .filter((animation) => animation.playState === "running").length,
-      ),
-    ).toBe(0);
-
-    const frames = await hero.evaluate(async (element) => {
-      const scene = element as HTMLElement;
-      const picture = scene.querySelector(".hero-image > img")!;
-      const notice = document.querySelector<HTMLDialogElement>(
-        "dialog.development-notice",
-      )!;
-      const frames: {
-        state?: string;
-        noticeOpen: boolean;
-        clip: string;
-        transform: string;
-      }[] = [];
-      notice
-        .querySelector<HTMLButtonElement>(".development-notice-continue")!
-        .click();
-      const started = performance.now();
-      do {
-        await new Promise<void>((resolve) =>
-          requestAnimationFrame(() => resolve()),
-        );
-        const style = getComputedStyle(picture);
-        frames.push({
-          state: scene.dataset.heroMotion,
-          noticeOpen: notice.open,
-          clip: style.clipPath,
-          transform: style.transform,
-        });
-      } while (
-        scene.dataset.heroMotion !== "ready" &&
-        performance.now() - started < 5000
+  for (const path of ["/", "/#about", "/services/"]) {
+    test(`page entrances start only after the loading screen: ${path}`, async ({
+      page,
+    }) => {
+      await page.setViewportSize({ width: 1440, height: 1200 });
+      await auditEntrances(page);
+      await page.goto(path);
+      const overlay = page.locator("#site-preloader");
+      await expect(overlay).toBeVisible();
+      await expect(page.locator("#root")).toHaveJSProperty("inert", true);
+      await expect(page.locator("html")).toHaveAttribute(
+        "data-loader-state",
+        "ready",
+        { timeout: 9000 },
       );
-      return frames;
+      await expect(overlay).toBeHidden();
+      await expect(page.locator("#root")).toHaveJSProperty("inert", false);
+      await page.waitForTimeout(1200);
+      const events = await page.evaluate(() => window.__entranceEvents);
+      expect(events.length).toBeGreaterThan(0);
+      expect(
+        events.every(({ loaderState }) => loaderState !== "loading"),
+      ).toBe(true);
+      expectNoRepeatedEntrances(events);
     });
-    await testInfo.attach("hero-opening-frames", {
-      body: JSON.stringify(frames),
-      contentType: "application/json",
-    });
-    expect(
-      frames.filter(({ state }) => state === "entering").length,
-    ).toBeGreaterThan(3);
-    expect(
-      frames
-        .filter(({ state }) => state === "entering")
-        .every(({ noticeOpen }) => !noticeOpen),
-    ).toBe(true);
-    expect(new Set(frames.map(({ clip }) => clip)).size).toBeGreaterThan(3);
-    expect(
-      new Set(frames.map(({ transform }) => transform)).size,
-    ).toBeGreaterThan(3);
-    await expect(hero).toHaveAttribute("data-hero-motion", "ready");
-    await expect(page.locator("#site-preloader, canvas")).toHaveCount(0);
-    await hero.locator(".hero-actions .pill-button").click();
-    await expect(booking(page)).toBeVisible();
-  });
-
-  test("hero entrance does not replay after booking or service dialogs close", async ({
-    page,
-  }) => {
-    await auditEntrances(page);
-    await page.goto("/");
-    await expect(page.locator("dialog.development-notice")).toHaveCSS(
-      "opacity",
-      "1",
-    );
-    await dismissNoticeWithFrames(page);
-    const hero = page.locator(".hero-section");
-    await expect(hero).toHaveAttribute("data-hero-motion", "ready");
-    const entrance = await page.evaluate(() =>
-      window.__entranceEvents.filter(
-        ({ effect }) => effect === "hero-entrance",
-      ),
-    );
-    expect(entrance.length).toBeGreaterThan(5);
-    expectNoRepeatedEntrances(entrance);
-
-    await hero.locator(".hero-actions .pill-button").click();
-    await expect(booking(page)).toBeVisible();
-    await page.keyboard.press("Escape");
-    await expect(booking(page)).not.toBeVisible();
-    await page
-      .locator('.services-grid a[href="#/services/health-services"]')
-      .click();
-    const service = page.getByRole("dialog", {
-      name: "Услуги здравоохранения",
-      exact: true,
-    });
-    await expect(service).toBeVisible();
-    await page.keyboard.press("Escape");
-    await expect(service).not.toBeVisible();
-    await page.waitForTimeout(1500);
-    expect(
-      await page.evaluate(() =>
-        window.__entranceEvents.filter(
-          ({ effect }) => effect === "hero-entrance",
-        ),
-      ),
-    ).toEqual(entrance);
-    await expect(hero).toHaveAttribute("data-hero-motion", "ready");
-  });
+  }
 });

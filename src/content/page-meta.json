@@ -19,6 +19,14 @@
     "title": "Информация о компании — Sotsiaal Kodu",
     "description": "Реквизиты Sotsiaalsete Teenuste Kodu OÜ: регистрационный код 17591732, юридический адрес, контакты и правление."
   },
+  "service-terms": {
+    "title": "Условия оказания услуг — Sotsiaal Kodu",
+    "description": "Условия оказания услуг Sotsiaalsete Teenuste Kodu OÜ: запись, отмена, неявка, оплата, ответственность и персональные данные."
+  },
+  "complaints": {
+    "title": "Порядок рассмотрения жалоб — Sotsiaal Kodu",
+    "description": "Как подать жалобу или предложение в Sotsiaalsete Teenuste Kodu OÜ, в какие сроки мы отвечаем и куда ещё можно обратиться."
+  },
   "privacy": {
     "title": "Политика конфиденциальности — Sotsiaal Kodu",
     "description": "Какие данные обрабатывает сайт Sotsiaal Kodu, для чего они нужны, как хранятся и как воспользоваться своими правами."

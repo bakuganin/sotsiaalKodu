@@ -1,10 +1,12 @@
-/* Inlined in the document head so the first painted frame is intentional. */
+/* Inlined in the document head so the first painted frame is intentional.
+   Since 03.12.2026: the brand mark (without the wordmark) fills with colour
+   while the page loads; then the mark fades and the curtain opens. The
+   durations here must match LEAVE_MS and MINIMUM_MS in bootstrap.js. */
 :root {
   --loader-background: #f7f5ec;
   --loader-primary: #57791d;
   --loader-secondary: #93b947;
-  --loader-shadow: #263711;
-  --loader-bark: #b6a38a;
+  --loader-shadow: 38 55 17;
 }
 
 #site-preloader {
@@ -14,13 +16,8 @@
   display: none;
   place-items: center;
   overflow: hidden;
-  padding: 24px;
-  background: var(--loader-background);
-  opacity: 1;
-  visibility: visible;
   isolation: isolate;
   touch-action: none;
-  transition: opacity 650ms ease-in-out;
 }
 
 html:is([data-loader-state="loading"], [data-loader-state="leaving"])
@@ -29,14 +26,11 @@ html:is([data-loader-state="loading"], [data-loader-state="leaving"])
 }
 
 html[data-loader-state="leaving"] #site-preloader {
-  opacity: 0;
   pointer-events: none;
 }
 
 html[data-loader-state="ready"] #site-preloader {
   display: none;
-  visibility: hidden;
-  pointer-events: none;
 }
 
 /* The accessibility launcher is portalled outside the inert application root. */
@@ -45,190 +39,170 @@ html[data-site-ready="false"] .a11y-launcher {
   pointer-events: none;
 }
 
-#site-preloader .loader-illustration {
+/* Two halves of the curtain meet in the middle, overlapping by a pixel. They
+   part 260 ms after leaving starts, when the page entrances already run. */
+#site-preloader .loader-curtain {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: calc(50% + 1px);
+  background: var(--loader-background);
+  transition: transform 760ms cubic-bezier(0.76, 0, 0.24, 1) 260ms;
+}
+
+#site-preloader .loader-curtain-left {
+  left: 0;
+}
+
+#site-preloader .loader-curtain-right {
+  right: 0;
+}
+
+/* A soft fold on the opening edges gives the curtain some depth. */
+#site-preloader .loader-curtain::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 56px;
+  opacity: 0;
+  transition: opacity 240ms ease 260ms;
+}
+
+#site-preloader .loader-curtain-left::after {
+  right: 0;
+  background: linear-gradient(
+    to left,
+    rgb(var(--loader-shadow) / 0.14),
+    transparent
+  );
+}
+
+#site-preloader .loader-curtain-right::after {
+  left: 0;
+  background: linear-gradient(
+    to right,
+    rgb(var(--loader-shadow) / 0.14),
+    transparent
+  );
+}
+
+html[data-loader-state="leaving"] #site-preloader .loader-curtain-left {
+  transform: translateX(-101%);
+}
+
+html[data-loader-state="leaving"] #site-preloader .loader-curtain-right {
+  transform: translateX(101%);
+}
+
+html[data-loader-state="leaving"] #site-preloader .loader-curtain::after {
+  opacity: 1;
+}
+
+/* The mark only, as in the header logo but without "Sotsiaal Kodu". */
+#site-preloader .loader-mark {
+  position: relative;
+  z-index: 1;
   display: block;
-  flex: none;
-  width: 168px;
-  height: 168px;
-  max-width: 100%;
+  width: clamp(112px, 15vw, 164px);
+  height: auto;
   overflow: visible;
+  transition:
+    opacity 240ms ease 200ms,
+    transform 420ms cubic-bezier(0.5, 0, 0.2, 1) 200ms;
 }
 
-@media (min-width: 640px) {
-  #site-preloader .loader-illustration {
-    width: 240px;
-    height: 240px;
+html[data-loader-state="leaving"] #site-preloader .loader-mark {
+  opacity: 0;
+  transform: scale(0.88);
+}
+
+#site-preloader .loader-mark-empty {
+  fill: var(--loader-primary);
+  opacity: 0.14;
+}
+
+/* Fill level in mark units (the mark spans y 22-105): about 70% after the
+   first second, then a slow creep while the page is still loading. Leaving
+   adds the last stretch, so the mark is always full before it fades. */
+#site-preloader .loader-level {
+  transform: translateY(110px);
+  animation: loader-fill 6600ms forwards;
+}
+
+#site-preloader .loader-rise {
+  transition: transform 300ms cubic-bezier(0.3, 0.7, 0.3, 1);
+}
+
+html[data-loader-state="leaving"] #site-preloader .loader-rise {
+  transform: translateY(-44px);
+}
+
+#site-preloader .loader-wave-front {
+  fill: var(--loader-primary);
+  animation: loader-wave-front 1500ms linear infinite;
+}
+
+#site-preloader .loader-wave-back {
+  fill: var(--loader-secondary);
+  opacity: 0.6;
+  animation: loader-wave-back 2300ms linear infinite;
+}
+
+@keyframes loader-fill {
+  0% {
+    transform: translateY(110px);
+    animation-timing-function: cubic-bezier(0.3, 0.5, 0.25, 1);
   }
-}
-
-#site-preloader .loader-hand-wipe {
-  animation: loader-hand-reveal 600ms cubic-bezier(0.22, 0.61, 0.36, 1) both;
-}
-
-#site-preloader .loader-soil-clump {
-  transform-box: fill-box;
-  transform-origin: 50% 100%;
-  animation: loader-soil-settle 290ms cubic-bezier(0.2, 0.7, 0.25, 1) both;
-}
-
-#site-preloader .loader-soil-clump-one {
-  animation-delay: 450ms;
-}
-
-#site-preloader .loader-soil-clump-two {
-  animation-delay: 490ms;
-}
-
-#site-preloader .loader-soil-clump-three {
-  animation-delay: 530ms;
-}
-
-#site-preloader .loader-soil-clump-four {
-  animation-delay: 570ms;
-}
-
-#site-preloader .loader-soil-clump-five {
-  animation-delay: 610ms;
-}
-
-#site-preloader .loader-stem-draw {
-  stroke-dasharray: 100;
-  stroke-dashoffset: 0;
-  animation: loader-stem-grow 550ms cubic-bezier(0.3, 0, 0.3, 1) 800ms both;
-}
-
-/* Every leaf unfolds from its exact junction with the stem. */
-#site-preloader .loader-leaf {
-  transform-box: view-box;
-}
-
-#site-preloader .loader-leaf-left {
-  transform-origin: 140px 125px;
-  animation: loader-leaf-left-unfold 500ms cubic-bezier(0.2, 0.7, 0.25, 1)
-    1150ms both;
-}
-
-#site-preloader .loader-leaf-right {
-  transform-origin: 139px 110px;
-  animation: loader-leaf-right-unfold 500ms cubic-bezier(0.2, 0.7, 0.25, 1)
-    1200ms both;
-}
-
-#site-preloader .loader-leaf-top {
-  transform-origin: 138px 87px;
-  animation: loader-leaf-top-unfold 550ms cubic-bezier(0.2, 0.7, 0.25, 1) 1550ms
-    both;
-}
-
-/* The completed sprout alone moves; its soil and supporting hand stay still. */
-#site-preloader .loader-plant {
-  transform-box: view-box;
-  transform-origin: 143px 171px;
-  animation: loader-plant-sway 3600ms ease-in-out 2400ms infinite;
-}
-
-@keyframes loader-hand-reveal {
-  from {
-    transform: translateX(-310px);
+  15% {
+    transform: translateY(47px);
+    animation-timing-function: cubic-bezier(0.15, 0.6, 0.35, 1);
   }
-  to {
-    transform: translateX(0);
-  }
-}
-
-@keyframes loader-soil-settle {
-  from {
-    opacity: 0;
-    transform: translateY(3px) scale(0.65);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-  }
-}
-
-@keyframes loader-stem-grow {
-  from {
-    stroke-dashoffset: 100;
-  }
-  to {
-    stroke-dashoffset: 0;
-  }
-}
-
-@keyframes loader-leaf-left-unfold {
-  from {
-    opacity: 0;
-    transform: rotate(38deg) scale(0.04, 0.2);
-  }
-  24% {
-    opacity: 1;
-  }
-  to {
-    opacity: 1;
-    transform: rotate(0deg) scale(1);
-  }
-}
-
-@keyframes loader-leaf-right-unfold {
-  from {
-    opacity: 0;
-    transform: rotate(-35deg) scale(0.04, 0.2);
-  }
-  24% {
-    opacity: 1;
-  }
-  to {
-    opacity: 1;
-    transform: rotate(0deg) scale(1);
-  }
-}
-
-@keyframes loader-leaf-top-unfold {
-  from {
-    opacity: 0;
-    transform: rotate(-18deg) scale(0.12, 0.06);
-  }
-  24% {
-    opacity: 1;
-  }
-  to {
-    opacity: 1;
-    transform: rotate(0deg) scale(1);
-  }
-}
-
-@keyframes loader-plant-sway {
-  0%,
   100% {
-    transform: rotate(0deg);
-  }
-  30% {
-    transform: rotate(1.2deg);
-  }
-  70% {
-    transform: rotate(-0.9deg);
+    transform: translateY(30px);
   }
 }
 
+/* One wavelength per loop, so the waves repeat without a seam. */
+@keyframes loader-wave-front {
+  to {
+    transform: translateX(32px);
+  }
+}
+
+@keyframes loader-wave-back {
+  to {
+    transform: translateX(-40px);
+  }
+}
+
+/* Reduced motion: a still, full mark and a short fade instead of the curtain. */
 html[data-loader-motion="reduced"] #site-preloader {
-  transition-duration: 150ms;
+  transition: opacity 150ms ease;
 }
 
-html[data-loader-motion="reduced"] #site-preloader *,
-html[data-loader-motion="reduced"] #site-preloader *::before,
-html[data-loader-motion="reduced"] #site-preloader *::after {
-  animation: none !important;
-}
-
-@media (prefers-reduced-motion: reduce) {
+html[data-loader-motion="reduced"][data-loader-state="leaving"]
   #site-preloader {
-    transition-duration: 150ms;
-  }
+  opacity: 0;
+}
 
-  #site-preloader *,
-  #site-preloader *::before,
-  #site-preloader *::after {
-    animation: none !important;
-  }
+html[data-loader-motion="reduced"] #site-preloader .loader-curtain,
+html[data-loader-motion="reduced"] #site-preloader .loader-mark,
+html[data-loader-motion="reduced"] #site-preloader .loader-rise {
+  transform: none !important;
+  opacity: 1 !important;
+  transition: none !important;
+}
+
+html[data-loader-motion="reduced"] #site-preloader .loader-curtain::after {
+  display: none;
+}
+
+html[data-loader-motion="reduced"] #site-preloader .loader-level {
+  animation: none;
+  transform: translateY(8px);
+}
+
+html[data-loader-motion="reduced"] #site-preloader .loader-wave {
+  animation: none;
 }
