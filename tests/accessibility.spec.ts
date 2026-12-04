@@ -325,7 +325,7 @@ test("320px supports every control and booking at 200% text with extra spacing",
   await booking.getByRole("button", { name: /15 сентября 2026/ }).click();
   await booking.getByText("09:30", { exact: true }).click();
   await expect(
-    booking.getByRole("radio", { name: "09:30 — пример времени", exact: true }),
+    booking.getByRole("radio", { name: "09:30", exact: true }),
   ).toBeChecked();
   await booking.getByRole("button", { name: "Продолжить" }).click();
   await expectFitsViewport(page, booking);
@@ -333,12 +333,10 @@ test("320px supports every control and booking at 200% text with extra spacing",
   await booking
     .getByLabel("Номер телефона", { exact: true })
     .fill("+372 5555 0000");
-  await booking.getByRole("button", { name: "Проверить запись" }).click();
-  await expect(booking.getByRole("status")).toContainText(
-    "Заявка не отправлена",
-  );
+  await booking.getByRole("button", { name: "Отправить заявку" }).click();
+  await expect(booking.getByRole("status")).toContainText("Мы получили заявку");
   await expectFitsViewport(page, booking);
-  await booking.getByRole("button", { name: "Закрыть предпросмотр" }).click();
+  await booking.getByRole("button", { name: "Закрыть", exact: true }).click();
   await openAccessibility(page);
   await dialog.getByRole("button", { name: "Сбросить настройки" }).click();
   await closeAccessibility(page);

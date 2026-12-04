@@ -169,7 +169,7 @@ test("browser storage disclosure matches the app and does not add tracking", asy
   expect([...hosts]).toEqual(["127.0.0.1"]);
 });
 
-test("booking privacy opens separately and preserves the demo fields", async ({
+test("booking privacy opens separately and preserves the entered fields", async ({
   page,
 }) => {
   await page.clock.setFixedTime(new Date("2026-09-24T10:00:00Z"));

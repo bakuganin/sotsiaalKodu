@@ -21,7 +21,7 @@ async function openBooking(page: Page) {
   await expect(bookingDialog(page)).toBeVisible();
   await expect(
     bookingDialog(page).getByText(
-      "Даты и время — пример. Реальная запись пока не открыта.",
+      "Выберите удобное время, и мы свяжемся с вами, чтобы подтвердить запись.",
     ),
   ).toBeVisible();
 }
@@ -40,7 +40,7 @@ async function selectDateAndTime(page: Page) {
   await dialog.getByRole("button", { name: /15 сентября 2026/ }).click();
   await dialog.getByText("09:30", { exact: true }).click();
   await expect(
-    dialog.getByRole("radio", { name: "09:30 — пример времени", exact: true }),
+    dialog.getByRole("radio", { name: "09:30", exact: true }),
   ).toBeChecked();
   await dialog.getByRole("button", { name: "Продолжить" }).click();
   await expect(
@@ -164,7 +164,40 @@ test("a direct service URL survives reload and preselects the requested service 
   ).toBeEnabled();
 });
 
-test("booking validates contacts and produces only a demo preview without submitting or retaining personal data", async ({
+test("booking keeps the form and offers the phone when sending fails", async ({
+  page,
+}) => {
+  await page.route(/\/api\/booking\/?$/, (route) =>
+    route.fulfill({ status: 502, json: { ok: false, error: "send" } }),
+  );
+  await page.goto("/");
+  await waitForSiteReady(page);
+  await openBooking(page);
+  await selectService(page);
+  await selectDateAndTime(page);
+  const dialog = bookingDialog(page);
+  await dialog.getByLabel("Ваше имя", { exact: true }).fill("Анна");
+  await dialog
+    .getByLabel("Номер телефона", { exact: true })
+    .fill("+372 5555 0000");
+  await dialog.getByRole("button", { name: "Отправить заявку" }).click();
+  const alert = dialog.getByRole("alert");
+  await expect(alert).toContainText(
+    "Не получилось отправить заявку. Попробуйте ещё раз или позвоните нам.",
+  );
+  await expect(alert.getByRole("link")).toHaveAttribute(
+    "href",
+    /^tel:\+372\d+$/,
+  );
+  await expect(dialog.getByLabel("Ваше имя", { exact: true })).toHaveValue(
+    "Анна",
+  );
+  await expect(
+    dialog.getByRole("button", { name: "Отправить заявку" }),
+  ).toBeEnabled();
+});
+
+test("booking validates contacts, sends one request by email and keeps no personal data", async ({
   page,
 }) => {
   await page.goto("/");
@@ -190,7 +223,7 @@ test("booking validates contacts and produces only a demo preview without submit
   );
   await dialog.getByLabel("Ваше имя", { exact: true }).fill("А");
   await dialog.getByLabel("Номер телефона", { exact: true }).fill("abc");
-  await dialog.getByRole("button", { name: "Проверить запись" }).click();
+  await dialog.getByRole("button", { name: "Отправить заявку" }).click();
   await expect(
     dialog.getByText("Укажите имя: от 2 до 80 символов."),
   ).toBeVisible();
@@ -201,7 +234,7 @@ test("booking validates contacts and produces only a demo preview without submit
 
   await dialog.getByLabel("Ваше имя", { exact: true }).fill("Тестовая Анна");
   await dialog.getByLabel("Номер телефона", { exact: true }).fill("12");
-  await dialog.getByRole("button", { name: "Проверить запись" }).click();
+  await dialog.getByRole("button", { name: "Отправить заявку" }).click();
   await expect(
     dialog.getByText("Укажите имя: от 2 до 80 символов."),
   ).not.toBeVisible();
@@ -212,20 +245,20 @@ test("booking validates contacts and produces only a demo preview without submit
   await dialog
     .getByLabel("Электронная почта", { exact: true })
     .fill("invalid@");
-  await dialog.getByRole("button", { name: "Проверить запись" }).click();
+  await dialog.getByRole("button", { name: "Отправить заявку" }).click();
   await expect(
     dialog.getByText("Укажите email в формате name@example.com."),
   ).toBeVisible();
   await dialog
     .getByLabel("Электронная почта", { exact: true })
     .fill("preview-only@example.com");
-  await dialog.getByRole("button", { name: "Проверить запись" }).click();
+  await dialog.getByRole("button", { name: "Отправить заявку" }).click();
 
   await expect(
-    dialog.getByRole("heading", { name: "Предпросмотр записи" }),
+    dialog.getByRole("heading", { name: "Заявка отправлена" }),
   ).toBeVisible();
   await expect(dialog.getByRole("status")).toHaveText(
-    "Это пример. Заявка не отправлена и время не забронировано.",
+    "Спасибо! Мы получили заявку и свяжемся с вами, чтобы подтвердить время.",
   );
   await expect(dialog.getByText(firstService, { exact: true })).toBeVisible();
   await expect(dialog.getByText(/15 сентября 2026/)).toBeVisible();
@@ -236,12 +269,26 @@ test("booking validates contacts and produces only a demo preview without submit
     dialog.getByRole("link", { name: /^Позвонить:/ }),
   ).toHaveAttribute("href", /^tel:\+372\d+$/);
 
+  const posts = sentRequests.filter(
+    (request) => !["GET", "HEAD"].includes(request.method),
+  );
+  expect(posts).toHaveLength(1);
+  expect(new URL(posts[0].url).pathname).toBe("/api/booking/");
+  expect(JSON.parse(posts[0].body)).toEqual({
+    service: firstService,
+    date: "2026-09-15",
+    time: "09:30",
+    name: "Тестовая Анна",
+    contactMethod: "email",
+    contact: "preview-only@example.com",
+    language: "ru",
+    website: "",
+  });
   expect(
-    sentRequests.filter((request) => !["GET", "HEAD"].includes(request.method)),
-  ).toEqual([]);
-  expect(
-    sentRequests.filter((request) =>
-      /preview-only|Тестовая/.test(`${request.url} ${request.body}`),
+    sentRequests.filter(
+      (request) =>
+        !/\/api\/booking\/$/.test(request.url) &&
+        /preview-only|Тестовая/.test(`${request.url} ${request.body}`),
     ),
   ).toEqual([]);
   const storage = await page.evaluate(() => ({
@@ -257,7 +304,7 @@ test("booking validates contacts and produces only a demo preview without submit
     "sotsiaal-preloader-seen": "1",
   });
 
-  await dialog.getByRole("button", { name: "Закрыть предпросмотр" }).click();
+  await dialog.getByRole("button", { name: "Закрыть", exact: true }).click();
   await expect(dialog).not.toBeVisible();
   await openBooking(page);
   await expect(
@@ -468,14 +515,14 @@ for (const width of [390, 320]) {
     await dialog
       .getByLabel("Номер телефона", { exact: true })
       .fill("+372 5555 0000");
-    await dialog.getByRole("button", { name: "Проверить запись" }).click();
+    await dialog.getByRole("button", { name: "Отправить заявку" }).click();
     await expect(
-      dialog.getByRole("heading", { name: "Предпросмотр записи" }),
+      dialog.getByRole("heading", { name: "Заявка отправлена" }),
     ).toBeVisible();
     await expect(dialog.getByRole("status")).toContainText(
-      "Заявка не отправлена",
+      "Мы получили заявку",
     );
-    await dialog.getByRole("button", { name: "Закрыть предпросмотр" }).click();
+    await dialog.getByRole("button", { name: "Закрыть", exact: true }).click();
     await expectNoHorizontalOverflow(page);
   });
 }

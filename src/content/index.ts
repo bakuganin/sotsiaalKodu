@@ -35,5 +35,5 @@ export const organization = {
     "https://ariregister.rik.ee/est/company/17591732/Sotsiaalsete-Teenuste-Kodu-O%C3%9C",
   // The registry address is not a confirmed appointment location.
   appointmentAddress: null,
-  bookingMode: "demo",
+  bookingMode: "email",
 } as const;

@@ -31,6 +31,11 @@ export const test = base.extend<SiteOptions>({
         }
       });
     }
+    // Booking requests never leave the test run: the email endpoint is
+    // answered locally. Tests that need a failure override it per page.
+    await context.route(/\/api\/booking\/?$/, (route) =>
+      route.fulfill({ status: 200, json: { ok: true } }),
+    );
     await use(context);
   },
 });

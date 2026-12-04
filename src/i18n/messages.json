@@ -2766,5 +2766,57 @@
   "Не получилось отправить заявку. Попробуйте ещё раз или позвоните нам.": [
     "Taotluse saatmine ebaõnnestus. Proovige uuesti või helistage meile.",
     "We could not send your request. Please try again or call us."
+  ],
+  "Как пользоваться сайтом, как работает онлайн-запись и как согласовать получение помощи": [
+    "Kuidas veebilehte kasutada, kuidas toimib veebis registreerimine ja kuidas abi saamist kokku leppida",
+    "How to use the website, how online booking works and how to arrange support"
+  ],
+  "Заявка из онлайн-записи приходит нам письмом и не хранится на сайте.": [
+    "Veebiregistreerimise taotlus jõuab meieni e-kirjaga ega salvestu veebilehel.",
+    "An online booking request reaches us by email and is not stored on the website."
+  ],
+  "Онлайн-запись.": [
+    "Veebis registreerimine.",
+    "Online booking."
+  ],
+  " Если вы отправляете заявку через форму записи, мы получаем выбранную услугу, желаемые дату и время, имя, телефон или email и язык сайта. Заявка приходит нам письмом и не сохраняется в базе данных сайта. Эти данные нужны, чтобы связаться с вами и согласовать встречу. Основание: действия по вашему запросу до заключения договора, статья 6(1)(b) GDPR.": [
+    " Kui saadate registreerimisvormi kaudu taotluse, saame valitud teenuse, soovitud kuupäeva ja kellaaja, nime, telefoni või e-posti ning veebilehe keele. Taotlus jõuab meieni e-kirjaga ega salvestu veebilehe andmebaasi. Neid andmeid on vaja, et teiega ühendust võtta ja kohtumine kokku leppida. Alus: teie taotlusel enne lepingu sõlmimist tehtavad toimingud, GDPR artikli 6 lõike 1 punkt b.",
+    " If you send a request through the booking form, we receive the chosen service, preferred date and time, your name, phone or email and the website language. The request reaches us by email and is not saved in a website database. We need this data to contact you and arrange a meeting. Legal basis: steps taken at your request before entering into a contract, Article 6(1)(b) GDPR."
+  ],
+  "Заявки из формы записи отправляются письмом через сервис Resend (Resend, Inc.), а письма на адреса @stkodu.ee принимает и пересылает в нашу почту сервис ImprovMX. См.": [
+    "Registreerimisvormi taotlused saadetakse e-kirjana teenuse Resend (Resend, Inc.) kaudu ning aadressidele @stkodu.ee saabuvad kirjad võtab vastu ja edastab meie postkasti teenus ImprovMX. Vt",
+    "Booking form requests are sent by email through Resend (Resend, Inc.), and email to @stkodu.ee addresses is received and forwarded to our mailbox by ImprovMX. See"
+  ],
+  "политику Resend": [
+    "Resendi privaatsuspoliitikat",
+    "the Resend privacy policy"
+  ],
+  "политику ImprovMX": [
+    "ImprovMX-i privaatsuspoliitikat",
+    "the ImprovMX privacy policy"
+  ],
+  "Заявка из формы записи не сохраняется на сайте и в браузере. После отправки она хранится как письмо в нашей почте по правилам хранения переписки, указанным ниже. Если закрыть форму, не отправив заявку, введённые данные удаляются.": [
+    "Registreerimisvormi taotlust ei salvestata veebilehel ega brauseris. Pärast saatmist säilitatakse seda meie postkastis e-kirjana allpool kirjeldatud kirjavahetuse säilitamise reeglite järgi. Kui sulgete vormi taotlust saatmata, sisestatud andmed kustutatakse.",
+    "A booking form request is not stored on the website or in the browser. Once sent, it is kept as an email in our mailbox under the correspondence retention rules described below. If you close the form without sending, the details you entered are discarded."
+  ],
+  "Онлайн-запись": [
+    "Veebis registreerimine",
+    "Online booking"
+  ],
+  "В форме записи можно выбрать услугу, удобный день и время и оставить контакт. Отправленная заявка не бронирует время автоматически, не заключает договор и не требует оплаты: мы свяжемся с вами, чтобы подтвердить встречу.": [
+    "Registreerimisvormis saate valida teenuse, sobiva päeva ja kellaaja ning jätta oma kontakti. Saadetud taotlus ei broneeri aega automaatselt, ei sõlmi lepingut ega nõua tasu: võtame teiega ühendust, et kohtumine kinnitada.",
+    "In the booking form you can choose a service, a convenient day and time and leave your contact details. A sent request does not reserve the time automatically, does not form a contract and requires no payment: we will contact you to confirm the meeting."
+  ],
+  "Также можно позвонить по номеру": [
+    "Samuti võite helistada numbril",
+    "You can also call"
+  ],
+  ". Отправка заявки или письма сама по себе не подтверждает встречу, дождитесь согласования.": [
+    ". Taotluse või kirja saatmine ei kinnita veel kohtumist, oodake kokkulepet.",
+    ". Sending a request or an email does not by itself confirm a meeting; please wait for confirmation."
+  ],
+  "Оставьте заявку онлайн, и мы свяжемся с вами, чтобы подтвердить время.": [
+    "Jätke taotlus veebis ja me võtame teiega ühendust, et aeg kinnitada.",
+    "Leave a request online and we will contact you to confirm the time."
   ]
 }
