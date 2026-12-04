@@ -275,7 +275,7 @@ export default function BookingDialog({
     setSending(true);
     setSendFailed(false);
     try {
-      const response = await fetch("/api/booking", {
+      const response = await fetch("/api/booking/", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({

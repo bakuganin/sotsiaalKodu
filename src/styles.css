@@ -427,7 +427,7 @@ main:focus {
 .hero-label {
   position: absolute;
   left: 0;
-  top: 124px;
+  top: 44px;
   display: flex;
   align-items: center;
   gap: 12px;
@@ -1699,7 +1699,7 @@ summary::-webkit-details-marker {
     aspect-ratio: auto;
   }
   .hero-label {
-    top: 122px;
+    top: 44px;
   }
   .hero-image {
     width: 400px;
