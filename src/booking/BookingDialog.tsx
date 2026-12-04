@@ -1,4 +1,4 @@
-import { tr, localize, getIntlLocale } from "../i18n";
+import { tr, localize, getIntlLocale, getLocale } from "../i18n";
 import {
   useCallback,
   useEffect,
@@ -86,6 +86,9 @@ export default function BookingDialog({
   const [contact, setContact] = useState("");
   const [errors, setErrors] = useState<FieldErrors>({});
   const [completed, setCompleted] = useState(false);
+  const [sending, setSending] = useState(false);
+  const [sendFailed, setSendFailed] = useState(false);
+  const honeypotRef = useRef<HTMLInputElement>(null);
   const currentService = services.find((service) => service.id === serviceId);
   const visibleMonth = dateAtNoon(
     today.getUTCFullYear(),
@@ -123,6 +126,8 @@ export default function BookingDialog({
       setContactMethod("phone");
       setErrors({});
       setCompleted(false);
+      setSending(false);
+      setSendFailed(false);
     }
   }, [open, initialServiceId]);
 
@@ -240,8 +245,9 @@ export default function BookingDialog({
     );
   };
 
-  const submitPreview = (event: FormEvent<HTMLFormElement>) => {
+  const submitRequest = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
+    if (sending) return;
     const nextErrors: FieldErrors = {};
     if (name.trim().length < 2 || name.trim().length > 80)
       nextErrors.name = copy.nameError;
@@ -264,7 +270,32 @@ export default function BookingDialog({
     setErrors(nextErrors);
     if (nextErrors.name) nameRef.current?.focus();
     else if (nextErrors.contact) contactRef.current?.focus();
-    else setCompleted(true);
+    if (nextErrors.name || nextErrors.contact) return;
+
+    setSending(true);
+    setSendFailed(false);
+    try {
+      const response = await fetch("/api/booking", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          service: currentService?.title ?? "",
+          date: selectedDate,
+          time: selectedTime,
+          name: name.trim(),
+          contactMethod,
+          contact: trimmedContact,
+          language: getLocale(),
+          website: honeypotRef.current?.value ?? "",
+        }),
+      });
+      if (!response.ok) throw new Error(`booking ${response.status}`);
+      setCompleted(true);
+    } catch {
+      setSendFailed(true);
+    } finally {
+      setSending(false);
+    }
   };
 
   return (
@@ -489,7 +520,6 @@ export default function BookingDialog({
                           value={time}
                           checked={selectedTime === time}
                           onChange={() => setSelectedTime(time)}
-                          aria-label={`${time}${copy.demoTimeSuffix}`}
                         />
                         <span className="booking-time-value">
                           {time}
@@ -534,7 +564,8 @@ export default function BookingDialog({
           <form
             className="booking-contact-form"
             noValidate
-            onSubmit={submitPreview}
+            onSubmit={submitRequest}
+            aria-busy={sending}
           >
             <div className="booking-mini-summary">
               <CalendarDays size={19} aria-hidden="true" />
@@ -634,6 +665,17 @@ export default function BookingDialog({
                 </p>
               )}
             </div>
+            <div className="booking-sr-only" aria-hidden="true">
+              <label htmlFor="booking-website">Website</label>
+              <input
+                ref={honeypotRef}
+                id="booking-website"
+                name="website"
+                type="text"
+                tabIndex={-1}
+                autoComplete="off"
+              />
+            </div>
             <p className="booking-privacy" id="booking-privacy">
               {copy.contactPrivacy}{" "}
               <a href="/privacy/" target="_blank" rel="noreferrer">
@@ -649,11 +691,26 @@ export default function BookingDialog({
                 <ArrowLeft size={17} aria-hidden="true" />
                 {copy.back}
               </button>
-              <button type="submit" className="booking-primary">
-                {copy.check}
+              <button
+                type="submit"
+                className="booking-primary"
+                disabled={sending}
+              >
+                {sending ? copy.sending : copy.check}
                 <ArrowRight size={18} aria-hidden="true" />
               </button>
             </div>
+            {sendFailed && (
+              <p className="booking-error booking-send-error" role="alert">
+                {copy.sendError}
+                {phone && (
+                  <>
+                    {" "}
+                    <a href={`tel:${phone.replace(/[^+\d]/g, "")}`}>{phone}</a>
+                  </>
+                )}
+              </p>
+            )}
           </form>
         )}
 

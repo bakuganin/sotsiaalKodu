@@ -650,7 +650,7 @@ main:focus {
   font-size: 1rem;
   line-height: 1.65;
 }
-.about-company {
+.about-services {
   display: inline-flex;
   align-items: center;
   gap: 10px;
@@ -661,8 +661,8 @@ main:focus {
   font-weight: 600;
   text-decoration: none;
 }
-.about-company:hover,
-.about-company:focus-visible {
+.about-services:hover,
+.about-services:focus-visible {
   border-bottom-color: currentColor;
 }
 .about-facts {
@@ -733,6 +733,29 @@ main:focus {
   }
   .about-fact {
     padding: 20px;
+  }
+}
+/* Side by side, the copy spans the height of the fact cards: the glass rings
+   start on the cards' top edge (the artwork has about 9px of transparent margin)
+   and "Все услуги" ends on their bottom edge. If the copy is taller, the cards
+   grow with it. */
+@media (min-width: 901px) {
+  .about-layout {
+    align-items: stretch;
+  }
+  .about-copy {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .about-copy > .section-mark {
+    margin: -9px 0 4px;
+  }
+  .about-copy > p:not(.eyebrow) {
+    margin-bottom: 28px;
+  }
+  .about-services {
+    margin-top: auto;
   }
 }
 @media (min-width: 761px) {
@@ -1343,6 +1366,15 @@ summary::-webkit-details-marker {
 .contact-email strong {
   font-size: 1.175rem;
   overflow-wrap: anywhere;
+}
+/* Side by side, the phone number, the email and the working hours each stay on
+   one line: their columns take the width they need and the address column
+   gives way. Phones stack the rows and wrap the email as before. */
+@media (min-width: 761px) {
+  .contact-item strong,
+  .contact-hours p {
+    white-space: nowrap;
+  }
 }
 .contact-address p {
   font-size: 1rem;

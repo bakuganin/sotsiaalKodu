@@ -26,12 +26,36 @@ test("Meist shows company facts that lead to their pages", async ({ page }) => {
   await expect(
     about.getByRole("link", { name: /Пн-Пт 9:00-17:00/ }),
   ).toHaveAttribute("href", "/contact/");
-  await expect(
-    about.getByRole("link", { name: /Реквизиты компании/ }),
-  ).toHaveAttribute("href", "/company/");
+  // On 04.12.2026 the company details link gave way to all services.
+  await expect(about.getByRole("link", { name: "Все услуги" })).toHaveAttribute(
+    "href",
+    "/services/",
+  );
+  await expect(about.getByRole("link", { name: /Реквизиты/ })).toHaveCount(0);
 
   await about.getByRole("button", { name: /Запись на приём/ }).click();
   await expect(page.locator("dialog.booking-dialog")).toBeVisible();
+});
+
+// On 04.12.2026 the copy was aligned to the cards at the owner's request.
+test("Meist copy spans the height of the fact cards", async ({ page }) => {
+  for (const width of [1708, 1280, 960]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto("/#about");
+    const about = page.locator("#about");
+    const facts = (await about.locator(".about-facts").boundingBox())!;
+    const rings = (await about.locator(".section-mark").boundingBox())!;
+    const services = (await about.locator(".about-services").boundingBox())!;
+    // The rings artwork has about 9px of transparent margin above the glass.
+    expect(
+      Math.abs(rings.y + 9 - facts.y),
+      `top at ${width}px`,
+    ).toBeLessThanOrEqual(2);
+    expect(
+      Math.abs(services.y + services.height - (facts.y + facts.height)),
+      `bottom at ${width}px`,
+    ).toBeLessThanOrEqual(1);
+  }
 });
 
 test.describe("in Estonian", () => {

@@ -5,7 +5,6 @@ import {
   ArrowDown,
   ArrowRight,
   ArrowUpRight,
-  Building2,
   CalendarCheck,
   Check,
   Clock,
@@ -299,9 +298,9 @@ export default function App() {
                   <p className="eyebrow">{t.meist.eyebrow}</p>
                   <h2 id="about-title">{t.meist.title}</h2>
                   <p>{t.meist.description}</p>
-                  <a className="about-company" href="/company/">
-                    <Building2 size={18} aria-hidden="true" />
-                    {t.meist.companyLink}
+                  <a className="about-services" href="/services/">
+                    <HandHeart size={18} aria-hidden="true" />
+                    {t.common.allServices}
                     <ArrowUpRight size={16} aria-hidden="true" />
                   </a>
                 </div>

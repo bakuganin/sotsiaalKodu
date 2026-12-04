@@ -337,6 +337,10 @@
   .contact-item strong {
     font-size: 1.35rem;
   }
+  .contact-item strong,
+  .contact-hours p {
+    white-space: normal;
+  }
   :is(.footer-main, .footer-bottom, .footer-disclosure) {
     flex-wrap: wrap;
   }

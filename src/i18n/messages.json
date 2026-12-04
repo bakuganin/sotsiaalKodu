@@ -2706,5 +2706,65 @@
   "Календарь, даты и время в форме записи пока приведены для примера. Кнопка «Проверить запись» создаёт только предпросмотр: заявка не отправляется, время не бронируется, договор не заключается и оплата не взимается.": [
     "Broneerimisvormi kalender, kuupäevad ja kellaajad on praegu näited. Nupp „Kontrolli broneeringut” loob ainult eelvaate: taotlust ei saadeta, aega ei broneerita, lepingut ei sõlmita ja tasu ei võeta.",
     "The calendar, dates and times in the booking form are currently examples. “Review booking” creates a preview only: no request is sent, no time is reserved, no contract is formed and no payment is taken."
+  ],
+  "Выберите удобное время, и мы свяжемся с вами, чтобы подтвердить запись.": [
+    "Valige sobiv aeg ja me võtame teiega ühendust, et broneering kinnitada.",
+    "Choose a time that suits you and we will contact you to confirm the booking."
+  ],
+  "Выберите удобный день и время.": [
+    "Valige sobiv päev ja kellaaeg.",
+    "Choose a convenient day and time."
+  ],
+  "Оставьте имя и контакт, мы перезвоним или напишем.": [
+    "Jätke oma nimi ja kontakt, me helistame või kirjutame teile.",
+    "Leave your name and contact details and we will call or write to you."
+  ],
+  "Календарь записи": [
+    "Broneerimiskalender",
+    "Booking calendar"
+  ],
+  "Удобное время": [
+    "Sobiv aeg",
+    "Convenient time"
+  ],
+  "Свободное время появится здесь после выбора дня.": [
+    "Pärast päeva valimist kuvatakse siin vabad ajad.",
+    "Available times will appear here after you choose a day."
+  ],
+  "Можно выбрать будний день, начиная с завтрашнего.": [
+    "Valida saab tööpäeva alates homsest.",
+    "You can choose a weekday from tomorrow onwards."
+  ],
+  "Имя и контакт мы используем только для ответа на заявку. Они приходят нам письмом и не хранятся на сайте.": [
+    "Nime ja kontakti kasutame ainult taotlusele vastamiseks. Need jõuavad meieni e-kirjaga ega salvestu veebilehel.",
+    "We use your name and contact details only to reply to your request. They reach us by email and are not stored on the website."
+  ],
+  "Отправить заявку": [
+    "Saada taotlus",
+    "Send request"
+  ],
+  "Заявка отправлена": [
+    "Taotlus on saadetud",
+    "Request sent"
+  ],
+  "Спасибо! Мы получили заявку и свяжемся с вами, чтобы подтвердить время.": [
+    "Aitäh! Saime teie taotluse kätte ja võtame teiega ühendust, et aeg kinnitada.",
+    "Thank you! We have received your request and will contact you to confirm the time."
+  ],
+  "Ваш контакт": [
+    "Teie kontakt",
+    "Your contact"
+  ],
+  "Если вопрос срочный, позвоните нам.": [
+    "Kiireloomulise küsimuse korral helistage meile.",
+    "If your question is urgent, please call us."
+  ],
+  "Отправляем…": [
+    "Saadame…",
+    "Sending…"
+  ],
+  "Не получилось отправить заявку. Попробуйте ещё раз или позвоните нам.": [
+    "Taotluse saatmine ebaõnnestus. Proovige uuesti või helistage meile.",
+    "We could not send your request. Please try again or call us."
   ]
 }
