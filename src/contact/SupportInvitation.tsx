@@ -48,16 +48,22 @@ export default function SupportInvitation({
   useEffect(() => {
     const element = scene.current;
     if (!element) return;
-    let inView = false;
+    // Without IntersectionObserver (old browsers) the scene counts as always in
+    // view, so it still floats instead of breaking the page.
+    const canObserve = typeof window.IntersectionObserver === "function";
+    let inView = !canObserve;
     const refresh = () => setVisible(inView && !document.hidden);
-    const observer = new IntersectionObserver(([entry]) => {
-      inView = entry.isIntersecting;
-      refresh();
-    });
-    observer.observe(element);
+    const observer = canObserve
+      ? new IntersectionObserver(([entry]) => {
+          inView = entry.isIntersecting;
+          refresh();
+        })
+      : undefined;
+    observer?.observe(element);
+    if (!canObserve) refresh();
     document.addEventListener("visibilitychange", refresh);
     return () => {
-      observer.disconnect();
+      observer?.disconnect();
       document.removeEventListener("visibilitychange", refresh);
     };
   }, []);
