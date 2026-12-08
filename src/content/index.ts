@@ -33,7 +33,7 @@ export const organization = {
   registryCheckedAt: "24.09.2026",
   registryUrl:
     "https://ariregister.rik.ee/est/company/17591732/Sotsiaalsete-Teenuste-Kodu-O%C3%9C",
-  // The registry address is not a confirmed appointment location.
-  appointmentAddress: null,
+  // Confirmed by the client on 05.12.2026; must match the Google Business Profile.
+  appointmentAddress: "Tuleviku tn 7, 20307 Narva, Ida-Virumaa, Эстония",
   bookingMode: "email",
 } as const;

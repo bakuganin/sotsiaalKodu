@@ -137,7 +137,7 @@ test("company details match the extract without exposing personal identification
   await expect(
     content.getByRole("link", { name: /эстонским бизнес-регистром/ }),
   ).toHaveAttribute("href", /ariregister\.rik\.ee.*17591732/);
-  await expect(content).toContainText("не означает, что по нему ведётся приём");
+  await expect(content).toContainText("Приём ведётся по адресу Tuleviku tn 7");
 });
 
 test("browser storage disclosure matches the app and does not add tracking", async ({
